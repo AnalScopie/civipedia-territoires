@@ -7,111 +7,48 @@
 <title>Couleur Talents – Comment tout est relié</title>
 <meta name="theme-color" content="#6B1D5C">
 <link rel="icon" href="icones/icone-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--jaune:#FCD15B;--ocre:#E8B733;--prune:#6B1D5C;--orange:#F37021;--rose:#D81B60;--fond:#FFFDF7;--texte:#2B2B2B;--jpale:#FEF3CF;--rpale:#F6E6EF}
-body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.45 Montserrat,Arial,sans-serif}
-header{background:var(--jaune);padding:18px 18px 14px}
-header .in,main{max-width:1180px;margin:0 auto}
-h1{font:700 27px/1.2 Lora,Georgia,serif;color:var(--prune);margin:0}
-header p{margin:6px 0 0;font-size:15px}
-main{padding:18px 18px 40px}
-a{color:var(--prune);font-weight:600}
-.retour{display:inline-block;margin-bottom:14px}
-h2{font:700 21px/1.25 Lora,Georgia,serif;color:var(--prune);margin:30px 0 4px}
-.qui{margin:0 0 12px;color:#555}
-.flux{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
-.etape{flex:1 1 190px;background:#fff;border:2px solid var(--prune);border-radius:16px;padding:12px 14px;min-width:180px;position:relative}
-.etape .num{display:inline-block;background:var(--prune);color:#fff;border-radius:999px;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;font-weight:700;margin-bottom:4px}
-.etape b{display:block;font-size:16px;margin-bottom:3px}
-.etape span{display:block;font-size:13px;color:#444;margin-bottom:6px}
-.etape a{display:inline-block;font-size:13.5px;margin:2px 10px 2px 0}
-.etape.site{border-color:#1a4fbf;background:#EEF3FC}
-.etape.outil{background:var(--rpale)}
-.etape.donnee{border-color:var(--orange);background:var(--jpale)}
-.etape.ia{border-color:var(--rose);background:#FDEFF4}
-.fl{flex:0 0 34px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--orange);font-weight:700}
-.badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--rose);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.badge.app{background:var(--prune)}
-.note{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--orange);background:#fff;font-size:14px}
-.socle{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.socle .etape{min-width:0}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.col>h2{margin-top:8px}.pile{display:grid;gap:10px}.fl.bas{height:30px;flex:none}.etape.admin{background:var(--prune);color:#fff}.etape.admin span{color:#f3e6f0}.etape.admin a{color:var(--jaune)}
-@media (max-width:800px){.deux{grid-template-columns:1fr}}
-.fl.bas{transform:none!important;width:100%}
-.legende{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;padding-top:12px;border-top:1px solid #ccc;font-size:14px}
-.legende span{display:inline-flex;align-items:center;gap:8px}
-.legende i{width:22px;height:16px;border:2px solid var(--prune);border-radius:4px;display:inline-block}
-footer{background:var(--prune);color:var(--jaune);text-align:center;padding:12px;font-size:13px}
-@media (max-width:700px){.fl{flex-basis:100%;height:26px;transform:rotate(90deg)}.etape{flex-basis:100%}}
+body{margin:0;background:#FFFDF7;color:#2B2B2B;font:15px/1.4 Montserrat,Arial,sans-serif}
+header{background:#FCD15B;padding:16px 18px;text-align:center}
+h1{font:700 26px/1.2 Lora,Georgia,serif;color:#6B1D5C;margin:0}
+header p{margin:4px 0 0}
+main{max-width:1150px;margin:0 auto;padding:10px 12px 24px}
+.retour{display:inline-block;color:#6B1D5C;font-weight:600;margin:6px 0}
+svg.toile{width:100%;height:auto;display:block}
+.centre{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;background:#6B1D5C;color:#fff;border-radius:34px;border:6px solid #FCD15B;text-decoration:none;padding:12px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.centre .m{font:600 40px/1 Caveat,cursive;color:#FCD15B}
+.centre b{font:700 30px/1.15 Lora,Georgia,serif;margin:2px 0 6px}
+.centre span{font-size:14px}
+.centre i{font-style:normal;font-weight:700;color:#FCD15B;margin-top:6px;font-size:15px}
+.p{display:block;width:100%;height:100%;border-radius:14px;padding:7px 10px;text-decoration:none;color:#2B2B2B;background:#fff;border:2px solid #6B1D5C;overflow:hidden}
+.p b{display:block;font-size:14px;color:#6B1D5C;line-height:1.2}
+.p span{display:block;font-size:12px;color:#555}
+.p.q{background:#F6E6EF}.p.a{background:#FDEFF4;border-color:#D81B60}.p.t{background:#FEF3CF;border-color:#F37021}.p.f{background:#EEF3FC;border-color:#1a4fbf}
+.p:hover,.centre:hover{filter:brightness(1.05)}
+.legende{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:14px;margin-top:8px}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende i{width:20px;height:14px;border:2px solid;border-radius:4px;display:inline-block}
+footer{background:#6B1D5C;color:#FCD15B;text-align:center;padding:12px;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>Couleur Talents · comment tout est relié</h1>
-<p>Deux côtés en parallèle : le tableau de bord de l'équipe, et le questionnaire pour le public. Chaque lien s'ouvre.</p>
-</div></header>
+<header><h1>Tout mène à Couleur Talents</h1><p>Au centre, le site. Autour, les petits outils qui y conduisent. Tout se clique.</p></header>
 <main>
 <a class="retour" href="https://analscopie.github.io/civipedia-territoires/couleur-talents/corine.html">← Retour au tableau de bord</a>
-
-<div class="deux">
-<section class="col">
-<h2>Pour Corine et l'équipe</h2>
-<p class="qui">Un seul tableau de bord, très simple, avec tous les boutons.</p>
-<div class="etape admin"><b>Le tableau de bord administrateur <span class="badge app">appli</span></b><span>La porte d'entrée de l'équipe.</span>
-  <a href="https://analscopie.github.io/civipedia-territoires/couleur-talents/corine.html">Ouvrir le tableau de bord</a></div>
-<div class="fl bas">↓</div>
-<div class="pile">
-  <div class="etape ia"><b>Analyser un profil <span class="badge app">appli</span></b><span>On dépose le CV d'un futur partenaire, on clique sur « Analyser » : la fiche s'affiche et se garde.</span>
-    <a href="https://analyse-profils-ct.lovable.app">Ouvrir l'analyse de profils</a></div>
-  <div class="etape donnee"><b>Les fiches et le Répertoire</b><span>Les fiches détaillées des partenaires et la liste des personnes analysées.</span>
-    <a href="https://drive.google.com/drive/folders/1VtR93HMY6_ngwbR14RlAusVXTHt0A3VB">Fiches</a><a href="https://docs.google.com/spreadsheets/d/1VoNa1jNLr5-b3z4BOlDVWT-noDNPcu9oHuQOkEo027c/edit">Répertoire</a></div>
-  <div class="etape donnee"><b>Les résultats du questionnaire</b><span>Ce que le questionnaire a reçu, et les tendances pour l'améliorer.</span>
-    <a href="https://docs.google.com/spreadsheets/d/1FsMiH_kzXtVTL9WGEa4P-VWdvtvhbYbTK3sktzyLWH4/edit">Ouvrir les résultats</a></div>
-  <div class="etape donnee"><b>Le Drive Couleur Talents</b><span>Tout est rangé ici, une seule fois.</span>
-    <a href="https://drive.google.com/drive/folders/1xoB-foka3NMHlHD-PL1-Ksz-pPj5IWXe">Ouvrir le Drive</a></div>
-</div>
-</section>
-
-<section class="col">
-<h2>Pour le public</h2>
-<p class="qui">Le questionnaire, partagé partout, qui mène vers Couleur Talents.</p>
-<div class="etape outil"><div class="num">1</div><b>Le questionnaire <span class="badge app">appli</span></b><span>53 questions sur sa façon de travailler. Le lien se partage sur LinkedIn, par message ou sur le site.</span>
-  <a href="https://analscopie.github.io/civipedia-territoires/profil-professionnel/">Ouvrir le questionnaire</a><a href="https://analscopie.github.io/civipedia-territoires/couleur-talents/integration.html">Le mettre sur le site</a></div>
-<div class="fl bas">↓</div>
-<div class="etape outil"><div class="num">2</div><b>Son profil professionnel</b><span>Radar, environnements qui lui conviennent, familles de métiers, points de vigilance, PDF à garder.</span></div>
-<div class="fl bas">↓</div>
-<div class="etape site"><div class="num">3</div><b>Le site Couleur Talents</b><span>À la fin : contacter une experte, Corine Navarro et l'équipe, découvrir le bilan, les formations et les ateliers.</span>
-  <a href="https://couleur-talents.fr/contact/">Contacter</a><a href="https://couleur-talents.fr/bilan-de-competences/">Bilan</a><a href="https://couleur-talents.fr/accueil-2-2-2/">Formations</a><a href="https://couleur-talents.fr/ateliers-2/">Ateliers</a></div>
-<p class="note">Si la personne le veut, elle envoie son résultat en un clic, sans donnée personnelle. Il arrive dans « Les résultats du questionnaire », côté équipe, pour améliorer les questions.</p>
-</section>
-</div>
-
-<h2>Ce qui fait tenir l'ensemble</h2>
-<p class="qui">Les fondations : où tout est rangé, et sur quoi tout repose.</p>
-<div class="socle">
-  <div class="etape donnee"><b>Le Drive Couleur Talents</b><span>Tout est rangé une seule fois : fiches, CV à analyser, références.</span>
-    <a href="https://drive.google.com/drive/folders/1xoB-foka3NMHlHD-PL1-Ksz-pPj5IWXe">Ouvrir le Drive</a><a href="https://drive.google.com/drive/folders/1uLxEp7xKp2LZE3jMmGDx65STxXh1fLZ2">CV à analyser</a><a href="https://drive.google.com/drive/folders/11dG6kt2FESfWO5Hv41Ksz3APzdedmlX8">Références</a></div>
-  <div class="etape donnee"><b>La cartographie de l'équipe</b><span>Qui sait faire quoi, avec quelles références. Mise à jour depuis la base Civipédia.</span>
-    <a href="https://docs.google.com/spreadsheets/d/1xu7tDrQCoZXTKxdZV6c6IK6zUE_jZjZIKzTdt-MlPPw/edit">Ouvrir la cartographie</a></div>
-  <div class="etape donnee"><b>Le référentiel du questionnaire</b><span>Les questions, les dimensions, les calculs et les familles de métiers. Le questionnaire en est tiré.</span>
-    <a href="https://docs.google.com/spreadsheets/d/17KyEMsjDOwsOwrEY4cPJ8efZuLmmdZ647ASMZOichhU/edit">Ouvrir le référentiel</a></div>
-  <div class="etape outil"><b>Les fondements méthodologiques</b><span>La démarche de Corine Navarro et le cadre LOGIQ+, publiés sur Zenodo.</span>
-    <a href="https://analscopie.github.io/civipedia-territoires/couleur-talents/fondements.html">Lire les fondements</a><a href="https://doi.org/10.5281/zenodo.20557802">C. Navarro (Zenodo)</a><a href="https://doi.org/10.5281/zenodo.17782246">LOGIQ+ (Zenodo)</a></div>
-  <div class="etape"><b>L'hébergement des pages</b><span>Le questionnaire, l'espace administrateur et ce schéma sont publiés gratuitement sur GitHub (compte d'Anne). Seule l'application d'analyse de profils est sur Lovable.</span>
-    <a href="https://github.com/AnalScopie/civipedia-territoires">Voir le dépôt</a><a href="https://analscopie.github.io/civipedia-territoires/couleur-talents/">Mes outils</a></div>
-</div>
-
+<svg class="toile" viewBox="0 0 1100 820" role="img" aria-label="Au centre, le site Couleur Talents ; autour, les petits outils qui y mènent.">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F37021"/></marker></defs>
+<g stroke="#F37021" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" fill="none" marker-end="url(#f)"><line x1="550" y1="95" x2="550" y2="300"/><line x1="803" y1="155" x2="659" y2="300"/><line x1="959" y1="313" x2="730" y2="367"/><line x1="959" y1="507" x2="730" y2="453"/><line x1="803" y1="665" x2="659" y2="520"/><line x1="550" y1="725" x2="550" y2="520"/><line x1="297" y1="665" x2="441" y2="520"/><line x1="141" y1="507" x2="370" y2="453"/><line x1="141" y1="313" x2="370" y2="367"/><line x1="297" y1="155" x2="441" y2="300"/></g>
+<foreignObject x="380.0" y="310.0" width="340" height="200"><a xmlns="http://www.w3.org/1999/xhtml" class="centre" href="https://couleur-talents.fr/" target="_blank" rel="noopener"><span class="m">Couleur Talents</span><b>Le site</b><span>Contacter une conseillère · bilan · formations · ateliers</span><i>couleur-talents.fr</i></a></foreignObject>
+<foreignObject x="450" y="62" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p q" href="https://analscopie.github.io/civipedia-territoires/profil-professionnel/" target="_blank" rel="noopener"><b>Le questionnaire</b><span>53 questions, un profil, un PDF</span></a></foreignObject><foreignObject x="703" y="122" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p q" href="https://analscopie.github.io/civipedia-territoires/couleur-talents/integration.html" target="_blank" rel="noopener"><b>Le mettre sur le site</b><span>consignes pour le site</span></a></foreignObject><foreignObject x="859" y="280" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p a" href="https://analscopie.github.io/civipedia-territoires/couleur-talents/corine.html" target="_blank" rel="noopener"><b>Tableau de bord</b><span>l&#x27;espace de Corine</span></a></foreignObject><foreignObject x="859" y="474" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p a" href="https://analyse-profils-ct.lovable.app" target="_blank" rel="noopener"><b>Analyser un CV</b><span>l&#x27;application</span></a></foreignObject><foreignObject x="703" y="632" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p t" href="https://docs.google.com/spreadsheets/d/1FsMiH_kzXtVTL9WGEa4P-VWdvtvhbYbTK3sktzyLWH4/edit" target="_blank" rel="noopener"><b>Résultats du questionnaire</b><span>tableau</span></a></foreignObject><foreignObject x="450" y="692" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p t" href="https://docs.google.com/spreadsheets/d/1VoNa1jNLr5-b3z4BOlDVWT-noDNPcu9oHuQOkEo027c/edit" target="_blank" rel="noopener"><b>Répertoire des profils</b><span>tableau</span></a></foreignObject><foreignObject x="197" y="632" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p t" href="https://drive.google.com/drive/folders/1VtR93HMY6_ngwbR14RlAusVXTHt0A3VB" target="_blank" rel="noopener"><b>Fiches des partenaires</b><span>dossier</span></a></foreignObject><foreignObject x="41" y="474" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p t" href="https://drive.google.com/drive/folders/1xoB-foka3NMHlHD-PL1-Ksz-pPj5IWXe" target="_blank" rel="noopener"><b>Le Drive</b><span>tous les documents</span></a></foreignObject><foreignObject x="41" y="280" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p t" href="https://docs.google.com/spreadsheets/d/1xu7tDrQCoZXTKxdZV6c6IK6zUE_jZjZIKzTdt-MlPPw/edit" target="_blank" rel="noopener"><b>Cartographie de l&#x27;équipe</b><span>tableau</span></a></foreignObject><foreignObject x="197" y="122" width="200" height="66"><a xmlns="http://www.w3.org/1999/xhtml" class="p f" href="https://analscopie.github.io/civipedia-territoires/couleur-talents/fondements.html" target="_blank" rel="noopener"><b>Fondements</b><span>la démarche de Corine</span></a></foreignObject>
+</svg>
 <div class="legende">
-  <span><i style="background:#EEF3FC;border-color:#1a4fbf"></i>Le site Couleur Talents</span>
-  <span><i style="background:#F6E6EF"></i>Les outils</span>
-  <span><i style="background:#FDEFF4;border-color:#D81B60"></i>Analyse par l'IA</span>
-  <span><i style="background:#FEF3CF;border-color:#F37021"></i>Les tableaux et le Drive</span>
-  <span><b style="color:#fff;background:#6B1D5C;border-radius:6px;padding:1px 6px;font-size:11px">appli</b> s'installe sur le téléphone</span>
+<span><i style="background:#F6E6EF;border-color:#6B1D5C"></i>Le questionnaire</span>
+<span><i style="background:#FDEFF4;border-color:#D81B60"></i>Les applications de l'équipe</span>
+<span><i style="background:#FEF3CF;border-color:#F37021"></i>Les tableaux et dossiers</span>
+<span><i style="background:#EEF3FC;border-color:#1a4fbf"></i>La démarche</span>
 </div>
-<p style="font-size:13px;color:#666;margin-top:14px">Document interne · état au 29/11/2026. Les tableaux et le Drive s'ouvrent seulement avec un compte autorisé ou le lien partagé.</p>
 </main>
 <footer>Couleur Talents · Organisme de formation · Saint-Nazaire</footer>
 </body>
