@@ -49,7 +49,7 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
 .subs .n{margin-left:auto}
 .types label{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
 .shape{width:14px;height:14px;background:var(--mute);flex:none}
-.shape.rond{border-radius:50%}.shape.losange{transform:rotate(45deg) scale(.8)}.shape.carre{border-radius:2px}
+.shape.rond{border-radius:50%;width:10px;height:10px;border:1px solid #fff;box-shadow:0 0 0 1px #cbd5e1}.shape.losange{border-radius:50%;width:10px;height:10px;border:2px solid #0F1B2D}.shape.carre{border-radius:2px}
 .note{margin-top:16px;font-size:13px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 12px}
 .note b{color:var(--ink)}
 /* Carte */
@@ -97,12 +97,11 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
   <label><input type="checkbox" data-t="1" checked> <span class="shape losange"></span> Établissement (EHPAD, foyer, crèche…)</label>
   <label style="opacity:.55"><input type="checkbox" disabled> <span class="shape carre"></span> Institution, service public (à venir)</label>
  </div>
- <div class="note"><b>Source :</b> API Recherche d'entreprises (data.gouv.fr, répertoires Sirene et RNA), import du 03/12/2026 : établissements d'associations ouverts à Pau, sièges situés ailleurs exclus. Les lieux dont le thème reste à vérifier ne sont pas publiés.<br><b>Classement par thème automatique</b> (code d'activité ou mots du nom) : quelques erreurs sont possibles, il est en cours de vérification.</div>
+ <div class="note"><b>Source :</b> API Recherche d'entreprises (data.gouv.fr, répertoires Sirene et RNA), import du 03/12/2026 : établissements d'associations ouverts à Pau, sièges situés ailleurs exclus. Les lieux dont le thème reste à vérifier ne sont pas publiés. Les lieux qui partagent la même adresse sont légèrement écartés pour rester visibles.<br><b>Classement par thème automatique</b> (code d'activité ou mots du nom) : quelques erreurs sont possibles, il est en cours de vérification.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map" role="application" aria-label="Carte de Pau"></div><div id="tilewarn" hidden style="position:absolute;z-index:1000;top:12px;left:60px;right:60px;background:#0F1B2D;color:#fff;border-left:4px solid #F2C230;border-radius:10px;padding:10px 14px;font-size:14px">Le fond de carte ne se charge pas. Vérifiez votre connexion internet, puis rechargez la page.</div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
 {
 fetch('donnees.json').then(r=>r.json()).then(D=>{
@@ -138,15 +137,20 @@ ign.on('tileerror',()=>{if(++errC>4&&!switched){switched=true;map.removeLayer(ig
 [ign,plan,photo].forEach(l=>l.on('tileload',()=>{okT++;const w=document.getElementById('tilewarn');if(w)w.hidden=true;}));
 setTimeout(warn,6000);
 
-const clusters=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,spiderfyOnMaxZoom:true,
- iconCreateFunction:c=>{const n=c.getChildCount(),s=n<10?32:n<100?40:50;return L.divIcon({html:'<div class="clu" style="width:'+s+'px;height:'+s+'px">'+n+'</div>',className:'',iconSize:[s,s]});}});
-map.addLayer(clusters);
-
+// Points diffus : un petit point par lieu, couleur du domaine, sans regroupement
+const rend=L.canvas({padding:.5,tolerance:8});
+const layer=L.layerGroup().addTo(map);
+const rad=()=>{const z=map.getZoom();return z<=12?2:z<=13?2.6:z<=14?3.3:z<=15?4.2:5.5;};
+// Les lieux qui partagent la même adresse sont légèrement écartés en spirale, pour rester visibles
+const seen={};
 const markers=PTS.map(p=>{
-  const [nom,sigle,ti,ty,lat,lon,adr,rna,an,siren]=p, t=TAXO[ti], c=COL[t[2]];
-  const s=ty?12:13;
-  const icon=L.divIcon({className:'',html:'<div class="pin'+(ty?' etab':'')+'" style="width:'+s+'px;height:'+s+'px;background:'+c+'"></div>',iconSize:[s,s]});
-  const m=L.marker([lat,lon],{icon,title:nice(nom)});
+  const [nom,sigle,ti,ty,lat0,lon0,adr,rna,an,siren]=p, t=TAXO[ti], c=COL[t[2]];
+  const key=lat0+','+lon0, k=seen[key]=(seen[key]||0)+1;
+  let lat=lat0,lon=lon0;
+  if(k>1){const a=k*2.39996,r=0.000055*Math.sqrt(k);lat+=r*Math.sin(a);lon+=r*Math.cos(a)/0.727;}
+  const m=L.circleMarker([lat,lon],{renderer:rend,radius:rad(),fillColor:c,fillOpacity:.88,
+    color:ty?'#0F1B2D':'#ffffff',weight:ty?1.2:.6,opacity:ty?1:.9});
+  if(!L.Browser.mobile)m.bindTooltip(esc(nice(nom)),{direction:'top',offset:[0,-4]});
   m.bindPopup(()=>'<div class="pop"><h3>'+esc(nice(nom))+'</h3>'+(sigle?'<div class="sig">'+esc(sigle)+'</div>':'')+
    '<div class="chip"><span class="dot" style="background:'+c+'"></span>'+esc(t[2])+' › '+esc(t[1])+'</div>'+
    '<dl><dt>Type</dt><dd>'+(ty?'Établissement':'Association')+'</dd>'+(adr?'<dt>Adresse</dt><dd>'+esc(adr)+', Pau</dd>':'')+
@@ -156,6 +160,7 @@ const markers=PTS.map(p=>{
   m._d={ti,ty,txt:(nom+' '+sigle).toLowerCase()};
   return m;
 });
+map.on('zoomend',()=>{const r=rad();markers.forEach(m=>m.setRadius(r));});
 
 // Panneau des domaines
 const cnt={},cntSub={};
@@ -180,7 +185,7 @@ const syncChecks=()=>{
 };
 const render=()=>{
   const vis=markers.filter(m=>subOn.has(m._d.ti)&&typeOn.has(m._d.ty)&&(!q||m._d.txt.includes(q)));
-  clusters.clearLayers();clusters.addLayers(vis);
+  layer.clearLayers();vis.forEach(m=>layer.addLayer(m));
   document.getElementById('count').innerHTML=vis.length.toLocaleString('fr-FR')+'<span> lieux affichés sur '+PTS.length.toLocaleString('fr-FR')+'</span>';
   syncChecks();
   if(q&&vis.length&&vis.length<=40){map.fitBounds(L.latLngBounds(vis.map(m=>m.getLatLng())).pad(.3),{maxZoom:16});}
@@ -205,7 +210,7 @@ let tm;document.getElementById('q').addEventListener('input',e=>{clearTimeout(tm
 
 // Légende des formes
 const lg=L.control({position:'bottomleft'});
-lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='● Association &nbsp; ◆ Établissement &nbsp; <b style="color:#0F1B2D">◯ n</b> = regroupement';return d;};
+lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#94A3B8;border:1px solid #fff;vertical-align:middle"></span> Association &nbsp; <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#94A3B8;border:1.5px solid #0F1B2D;vertical-align:middle"></span> Établissement &nbsp;·&nbsp; couleur = domaine';return d;};
 lg.addTo(map);
 
 render();
