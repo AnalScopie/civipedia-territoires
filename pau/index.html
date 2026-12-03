@@ -53,6 +53,7 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
 .note{margin-top:16px;font-size:13px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 12px}
 .note b{color:var(--ink)}
 /* Carte */
+.leaflet-tile-pane{filter:saturate(.55) brightness(1.04) contrast(.95)}
 .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0005}
 .pin.etab{border-radius:2px;transform:rotate(45deg)}
 .clu{background:var(--nuit);color:#fff;border:3px solid var(--jaune);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 2px 6px #0004}
@@ -69,6 +70,7 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
  .app{grid-template-columns:1fr;grid-template-rows:55vh auto}
  .app>div{grid-row:1}aside{grid-row:2;border-right:0;border-top:1px solid var(--line)}
  header .sep,header h1 small{display:none}
+ header{gap:10px;padding:8px 12px}header .logo{font-size:15px}header h1{font-size:14px}header .proto{font-size:11px;padding:2px 8px}
 }
 </style>
 </head>
@@ -124,17 +126,16 @@ setPreset('prio');
 
 // Carte
 const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([43.3035,-0.3650],13);
-const clair=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
-const ign=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:19,attribution:'Plan IGN · © IGN'});
-
-const sombre=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap, © CARTO'});
-const plan=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
-L.control.layers({'Fond clair':clair,'Plan IGN':ign,'Fond sombre':sombre,'Plan OpenStreetMap':plan},null,{position:'topright'}).addTo(map);
-// Si le fond clair ne charge pas, on bascule sur OpenStreetMap, puis on prévient
+const IGN=(layer,fmt)=>'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT='+fmt+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
+const ign=L.tileLayer(IGN('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png'),{maxZoom:19,attribution:'Plan IGN · © IGN'}).addTo(map);
+const photo=L.tileLayer(IGN('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),{maxZoom:19,attribution:'Photographies aériennes · © IGN'});
+const plan=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+L.control.layers({'Plan IGN':ign,'Plan OpenStreetMap':plan,'Photos aériennes':photo},null,{position:'topright'}).addTo(map);
+// Si le Plan IGN ne charge pas, on bascule sur OpenStreetMap, puis on prévient
 let errC=0,okT=0,switched=false;
 const warn=()=>{if(okT)return;const w=document.getElementById('tilewarn');if(w)w.hidden=false;};
-clair.on('tileerror',()=>{if(++errC>4&&!switched){switched=true;map.removeLayer(clair);plan.addTo(map);setTimeout(warn,4000);}});
-[clair,sombre,plan,ign].forEach(l=>l.on('tileload',()=>{okT++;const w=document.getElementById('tilewarn');if(w)w.hidden=true;}));
+ign.on('tileerror',()=>{if(++errC>4&&!switched){switched=true;map.removeLayer(ign);plan.addTo(map);setTimeout(warn,4000);}});
+[ign,plan,photo].forEach(l=>l.on('tileload',()=>{okT++;const w=document.getElementById('tilewarn');if(w)w.hidden=true;}));
 setTimeout(warn,6000);
 
 const clusters=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,spiderfyOnMaxZoom:true,
