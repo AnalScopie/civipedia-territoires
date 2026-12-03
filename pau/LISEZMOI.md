@@ -24,4 +24,4 @@ Les données de travail (classement, vérifications) restent dans le tableur pri
 
 ## Fond de carte
 
-Fond clair CARTO (© OpenStreetMap, © CARTO) par défaut, Plan IGN, fond sombre et plan OpenStreetMap au choix. Si le fond clair ne charge pas, la carte passe sur OpenStreetMap.
+Plan IGN de la Géoplateforme (gratuit, sans clé, couleurs adoucies) par défaut ; plan OpenStreetMap et photographies aériennes IGN au choix. Si le Plan IGN ne charge pas, la carte passe sur OpenStreetMap.
