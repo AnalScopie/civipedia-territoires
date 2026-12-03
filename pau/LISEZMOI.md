@@ -1,0 +1,27 @@
+# Carte des associations de Pau (prototype)
+
+Carte interactive des associations et établissements associatifs ouverts à Pau, classés par domaine et sous-thème.
+
+Adresse : `analscopie.github.io/civipedia-territoires/pau/`
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Page : carte (Leaflet), regroupement des points, filtres par domaine, sous-thème et type, recherche, fiches. Elle ne contient aucune donnée. |
+| `donnees.json` | Projection publique : `taxo` (sous-thèmes et domaines) et `points` (un lieu par ligne). |
+
+Champs d'un point : nom, sigle, index du sous-thème dans `taxo`, type (0 association, 1 établissement), latitude, longitude, adresse, numéro RNA, année de création, SIREN.
+
+## Origine des données
+
+- API Recherche d'entreprises (data.gouv.fr, répertoires Sirene et RNA), import du 03/12/2026, filtre `code_commune=64445` et `est_association=true`.
+- On garde l'établissement situé à Pau, et non le siège quand celui-ci est ailleurs. Les établissements fermés et les structures non diffusibles sont exclus.
+- Le thème est attribué automatiquement : code d'activité (NAF) quand il est précis, sinon mots du nom. Les lieux dont le thème reste « À vérifier » ne sont pas publiés.
+- Aucune adresse électronique, aucun téléphone, aucun nom de personne privée, aucun identifiant interne.
+
+Les données de travail (classement, vérifications) restent dans le tableur privé MACECOTE_PAU (onglets `15_ASSOCIATIONS_API` et `01_REFERENTIEL`).
+
+## Fond de carte
+
+Fond clair CARTO (© OpenStreetMap, © CARTO) par défaut, Plan IGN, fond sombre et plan OpenStreetMap au choix. Si le fond clair ne charge pas, la carte passe sur OpenStreetMap.
