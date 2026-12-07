@@ -1,7 +1,7 @@
 // Suivi des PR — service worker.
 // Le réseau d'abord ; la copie locale ne sert que hors connexion.
 // Seuls les fichiers de la page sont gardés : les réponses de GitHub ne passent pas par ici.
-const CACHE = 'suivi-pr-2';
+const CACHE = 'suivi-pr-3';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icones/icone-192.png', './icones/icone-512.png', './logo-civipedia.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));
