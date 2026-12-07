@@ -225,6 +225,9 @@ def verifier(entree, idx):
             insc = une.get("inscription")
             if insc and (not str(insc.get("url", "")).startswith("https://") or not insc.get("bouton")):
                 erreur("index.json", f"{tid} : inscription à la une sans adresse https ou sans libellé de bouton")
+            for l in (une.get("liens") or {}).get("elements", []):
+                if not str(l.get("url", "")).startswith("https://") or not l.get("nom"):
+                    erreur("index.json", f"{tid} : lien à la une sans adresse https ou sans nom")
         if entree.get("nom") and d.get("territoire", {}).get("nom") != entree["nom"]:
             erreur("index.json", f"{tid} : nom « {entree['nom']} » différent de celui du fichier")
         if entree.get("instantane") != d.get("instantane"):

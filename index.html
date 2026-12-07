@@ -339,6 +339,7 @@ fieldset.field{border:0;padding:0;margin:0}
 .dbtn span{font-size:13px;color:var(--ink-3)}
 .dbtn:hover,.dbtn:focus-visible{border-color:var(--blue);background:var(--blue-soft)}
 .dbtn.tout b{color:var(--ink)}
+a.dbtn{text-decoration:none}
 .fr-empty{color:var(--ink-3);font-size:14px}
 </style>
 
@@ -369,6 +370,11 @@ fieldset.field{border:0;padding:0;margin:0}
       <p>Les événements publiés sur la carte et dans la base commune Civipédia. Touchez un événement pour le détail.</p>
       <div class="fr-scroll" id="frise" tabindex="0" aria-label="Frise des événements, défilement horizontal"></div>
       <p class="fr-defile" id="fr-defile" hidden>Faites glisser la frise pour voir la suite.</p>
+    </section>
+    <section class="donnees" id="liens-une" aria-labelledby="liens-titre" hidden>
+      <h2 id="liens-titre"></h2>
+      <p id="liens-texte"></p>
+      <div class="dbtns" id="liens-btns"></div>
     </section>
     <section class="donnees" aria-labelledby="donnees-title">
       <h2 id="donnees-title">Les données du territoire</h2>
@@ -603,6 +609,12 @@ function renderUne(){
   $("#une-credit").hidden = !UNE.credit; $("#une-credit").textContent = UNE.credit || "";
   const nb = th => (T.observations || []).filter(o => inTheme(o, th)).length;
   const dons = (UNE.donnees || []).filter(d => nb(d.theme) || (T.indicateurs || []).some(i => i.domaine === d.theme));
+  // Liens utiles choisis pour ce territoire (registre : une.liens), ouverts dans un nouvel onglet
+  const L = UNE.liens || {}, ls = (L.elements || []).filter(l => /^https:\/\//.test(l.url || ""));
+  $("#liens-une").hidden = !ls.length;
+  $("#liens-titre").textContent = L.titre || "Pour aller plus loin";
+  $("#liens-texte").textContent = L.texte || ""; $("#liens-texte").hidden = !L.texte;
+  $("#liens-btns").innerHTML = ls.map(l => `<a class="dbtn" href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.nom)} ↗</b>${l.texte ? `<span>${esc(l.texte)}</span>` : ""}</a>`).join("");
   $("#dbtns").innerHTML = dons.map(d => `<button type="button" class="dbtn" data-theme="${esc(d.theme)}"><b>${esc(d.libelle)} ›</b><span>${nb(d.theme)} chiffre${nb(d.theme) > 1 ? "s" : ""} établi${nb(d.theme) > 1 ? "s" : ""}</span></button>`).join("")
     + `<button type="button" class="dbtn tout" id="voir-tout"><b>Tout ${esc(T.territoire.nom)} ›</b><span>Acteurs, lieux, projets, recherche et tous les chiffres</span></button>`;
   $("#voir-tout").onclick = () => { showPage("tout"); window.scrollTo({top:0}); };
