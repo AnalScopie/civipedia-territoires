@@ -228,6 +228,12 @@ def verifier(entree, idx):
             for l in (une.get("liens") or {}).get("elements", []):
                 if not str(l.get("url", "")).startswith("https://") or not l.get("nom"):
                     erreur("index.json", f"{tid} : lien à la une sans adresse https ou sans nom")
+        for th, sites in (entree.get("sites_themes") or {}).items():
+            if th not in ("vie", "enfance", "depl", "env", "sante", "autres"):
+                erreur("index.json", f"{tid} : grande case inconnue « {th} » dans sites_themes")
+            for l in sites:
+                if not str(l.get("url", "")).startswith("https://") or not l.get("nom"):
+                    erreur("index.json", f"{tid} : site utile sans adresse https ou sans nom ({th})")
         if entree.get("nom") and d.get("territoire", {}).get("nom") != entree["nom"]:
             erreur("index.json", f"{tid} : nom « {entree['nom']} » différent de celui du fichier")
         if entree.get("instantane") != d.get("instantane"):

@@ -68,6 +68,74 @@
      }
     ]
    }
+  },
+  "sites_themes": {
+   "vie": [
+    {
+     "nom": "Les États Généraux Communaux",
+     "url": "https://www.lesetatsgenerauxcommunaux.org/",
+     "texte": "Réseau d'assemblées citoyennes communales qui ont rédigé des manifestes locaux pour les municipales de 2026."
+    },
+    {
+     "nom": "Cafés citoyens – La Nouvelle Arcadie",
+     "url": "https://www.cafes-citoyens.fr",
+     "texte": "Fédération de débats publics ouverts à tous, avec une charte commune."
+    },
+    {
+     "nom": "Décider ensemble",
+     "url": "https://www.deciderensemble.com",
+     "texte": "Organise les Rencontres européennes de la participation et un club des élus locaux."
+    },
+    {
+     "nom": "Commission nationale du débat public (CNDP)",
+     "url": "https://www.debatpublic.fr",
+     "texte": "Organise débats publics et concertations sur les grands projets, et désigne des garants."
+    }
+   ],
+   "env": [
+    {
+     "nom": "Climate Change Lab",
+     "url": "https://climatechangelab.org",
+     "texte": "Association qui fabrique, apprend et partage des solutions face aux effets du changement climatique."
+    },
+    {
+     "nom": "Géorésilience",
+     "url": "https://georesilience.fr",
+     "texte": "Aide les communes à faire vivre leurs plans de gestion des risques (PCS, DICRIM) : exercices, formation des élus."
+    }
+   ],
+   "sante": [
+    {
+     "nom": "Institut de Cancérologie de l'Ouest (ICO)",
+     "url": "https://www.ico-cancer.fr",
+     "texte": "Centre de lutte contre le cancer, à but non lucratif (Angers, Saint-Herblain)."
+    },
+    {
+     "nom": "Restos du Cœur de Loire-Atlantique",
+     "url": "https://www.restosducoeur.org/",
+     "texte": "Aide alimentaire ; un camion itinérant dessert notamment Herbignac, Montoir-de-Bretagne et Saint-Joachim."
+    },
+    {
+     "nom": "Croix-Rouge française – Brière Atlantique",
+     "url": "https://benevolat.croix-rouge.fr/",
+     "texte": "Unité locale : distributions alimentaires ; le site permet de devenir bénévole."
+    },
+    {
+     "nom": "Fondation Afnic pour la solidarité numérique",
+     "url": "https://www.fondation-afnic.fr/",
+     "texte": "Finance des projets où le numérique sert la solidarité (appel 2027 en préparation)."
+    },
+    {
+     "nom": "Cigales À bon port",
+     "url": "https://abonport.cigales-paysdelaloire.fr/",
+     "texte": "Club d'investisseurs citoyens de Saint-Nazaire : prêts à des activités locales utiles, à moins de 25 km."
+    },
+    {
+     "nom": "L'Ouvre-Boîtes",
+     "url": "https://www.ouvre-boites.coop",
+     "texte": "Coopérative d'activité et d'emploi : accompagne la création d'activité en Loire-Atlantique et Vendée."
+    }
+   ]
   }
  },
  {

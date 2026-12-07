@@ -91,6 +91,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .grands{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
 .grand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 12px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--bg);cursor:pointer;min-height:104px;color:inherit;font:inherit}
 .grand:hover,.grand:focus-visible{border-color:var(--gc);box-shadow:0 0 0 1px var(--gc)}
+a.it.site{text-decoration:none;color:inherit}
 .grand .gi{font-size:24px;line-height:1}
 .grand .gn{font-weight:700;font-size:14.5px;line-height:1.25}
 .grand .gc{color:var(--ink-2);font-size:12.5px;margin-top:auto}
@@ -582,6 +583,7 @@ async function openTerritory(entry, page = "une"){
   lg.hidden = !logos.length;
   lg.innerHTML = logos.length ? `<span>Avec</span>` + logos.map(l => `<div class="plate" title="${esc(l.nom)}"><img src="${esc(l.src)}" alt="${esc(l.alt)}" loading="lazy"></div>`).join("") : "";
   UNE = entry.une && (!entry.une.projet || byId[entry.une.projet]) ? entry.une : null; // vue simplifiée, avec ou sans projet à la une
+  SITES = entry.sites_themes || {}; st.grand = "";
   FOCUS = null; // la sélection « à la une » du territoire précédent ne vaut plus ici
   renderUne(); setupMap(); renderStatic();
   showPage(UNE ? page : "tout");
@@ -701,14 +703,15 @@ function haystack(i){
 }
 /* Grandes cases : regroupent les sujets Civipédia pour alléger la liste « Tout » */
 const GRANDS = [
-  {nom:"Vie locale, associations et culture", ic:"🏛️", c:"#7c3aed", doms:["Gouvernance, finances publiques et action collective","Vivre ensemble","Culture, patrimoine et création","Adelphité"]},
-  {nom:"Enfance et éducation", ic:"🎒", c:"#d97706", doms:["Éducation"]},
-  {nom:"Se déplacer", ic:"🚌", c:"#2563eb", doms:["Mobilités"]},
-  {nom:"Environnement et eau", ic:"🌳", c:"#16a34a", doms:["Environnement","Accès à l'eau","Résilience"]},
-  {nom:"Santé, solidarité et emploi", ic:"🤝", c:"#db2777", doms:["Santé","Justice sociale","Emploi","Logement","Économie locale et tissu productif","Pouvoir d'achat","Démographie et dynamiques territoriales"]},
+  {id:"vie", nom:"Vie locale, associations et culture", ic:"🏛️", c:"#7c3aed", doms:["Gouvernance, finances publiques et action collective","Vivre ensemble","Culture, patrimoine et création","Adelphité"]},
+  {id:"enfance", nom:"Enfance et éducation", ic:"🎒", c:"#d97706", doms:["Éducation"]},
+  {id:"depl", nom:"Se déplacer", ic:"🚌", c:"#2563eb", doms:["Mobilités"]},
+  {id:"env", nom:"Environnement et eau", ic:"🌳", c:"#16a34a", doms:["Environnement","Accès à l'eau","Résilience"]},
+  {id:"sante", nom:"Santé, solidarité et emploi", ic:"🤝", c:"#db2777", doms:["Santé","Justice sociale","Emploi","Logement","Économie locale et tissu productif","Pouvoir d'achat","Démographie et dynamiques territoriales"]},
 ];
 const ALL_DOMS = new Set(GRANDS.flatMap(g => g.doms));
-const AUTRES = {nom:"Autres", ic:"📌", c:"#6b7280", doms:[]};
+let SITES = {}; // sites utiles par grande case (registre : sites_themes), même hors carte
+const AUTRES = {id:"autres", nom:"Autres", ic:"📌", c:"#6b7280", doms:[]};
 function inGrand(i, nom){
   const cs = i.cats || [];
   if (nom === AUTRES.nom) return !cs.some(c => ALL_DOMS.has(c));
@@ -786,20 +789,25 @@ function renderList(vis){
   $("#sidehead").innerHTML = head;
   const b = $("#back"); if (b) b.onclick = () => { if (st.commune) st.commune = null; else st.grand = ""; render(); };
   if (!FOCUS && !st.commune && !st.grand && !st.q && !st.dom) {
-    const tiles = [...GRANDS, AUTRES].map(g => ({g, n: vis.filter(i => inGrand(i, g.nom)).length})).filter(x => x.n);
+    const tiles = [...GRANDS, AUTRES].map(g => ({g, n: vis.filter(i => inGrand(i, g.nom)).length, s: (SITES[g.id] || []).length})).filter(x => x.n || x.s);
     $("#sidehead").innerHTML = `<div><h2>${vis.length} élément${vis.length>1?"s":""}</h2><p>Choisissez un grand thème, ou cherchez un nom ci-dessus.</p></div>`;
-    $("#list").innerHTML = `<div class="grands">` + tiles.map(({g, n}) =>
-      `<button type="button" class="grand" data-grand="${esc(g.nom)}" style="--gc:${g.c}"><span class="gi" aria-hidden="true">${g.ic}</span><span class="gn">${esc(g.nom)}</span><span class="gc">${n} élément${n>1?"s":""}</span></button>`).join("") + `</div>`;
+    $("#list").innerHTML = `<div class="grands">` + tiles.map(({g, n, s}) =>
+      `<button type="button" class="grand" data-grand="${esc(g.nom)}" style="--gc:${g.c}"><span class="gi" aria-hidden="true">${g.ic}</span><span class="gn">${esc(g.nom)}</span><span class="gc">${n} élément${n>1?"s":""}${s ? ` · ${s} site${s>1?"s":""} utile${s>1?"s":""}` : ""}</span></button>`).join("") + `</div>`;
     $("#list").querySelectorAll(".grand").forEach(x => x.onclick = () => { st.grand = x.dataset.grand; render(); $("#list").scrollTop = 0; });
     return;
   }
+  const g0 = st.grand && !st.commune && [...GRANDS, AUTRES].find(g => g.nom === st.grand);
+  const sites = (g0 && SITES[g0.id] || []).filter(x => /^https:\/\//.test(x.url));
+  const sitesHtml = sites.length ? `<div class="grp"><i style="background:${g0.c}"></i>Sites utiles, hors carte · ${sites.length}</div>` + sites.map(x =>
+    `<a class="it site" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="t">${esc(x.nom)} <span aria-hidden="true">↗</span></div><div class="s">${esc(x.texte || "")}</div></a>`).join("") : "";
+  if (!rows.length && sitesHtml) { $("#list").innerHTML = sitesHtml; return; }
   if (!rows.length) { $("#list").innerHTML = `<div class="empty">Aucun élément ne correspond. Essayez un autre mot ou cliquez sur « Tout afficher ».</div>`; return; }
   $("#list").innerHTML = ORDER.map(k => {
     const g = rows.filter(i => i.k === k).sort((a,b) => a.nom.localeCompare(b.nom,"fr"));
     if (!g.length) return "";
     return `<div class="grp"><i style="background:${CATS[k].color}"></i>${FOCUS && UNE.projet && k === "ressource" ? "Arrêts, écoles et garage" : CATS[k].label} · ${g.length}</div>` + g.map(i => `
       <button type="button" class="it" data-id="${esc(i.id)}"><div class="t">${esc(FOCUS ? i.nom.replace(/^Arrêt [^–]+– /, "") : i.nom)}</div><div class="s">${esc(FOCUS ? i.desc || subline(i) : subline(i))}</div></button>`).join("");
-  }).join("");
+  }).join("") + sitesHtml;
 }
 function subline(i){
   const bits = [];
