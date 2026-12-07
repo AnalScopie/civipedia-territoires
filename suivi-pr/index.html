@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Suivi des PR – Civipédia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F5BFF">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Suivi PR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fff; --surface:#f7f9fc; --surface-2:#eef2f8; --line:#e4e9f1; --line-strong:#cfd7e4;
+  --ink:#111827; --ink-2:#465166; --ink-3:#667085;
+  --blue:#1F5BFF; --blue-soft:#eaf0ff; --blue-ink:#1a4fe0;
+  --ok:#137a52; --ok-soft:#e7f6ef; --warn:#a86a00; --warn-soft:#fdf3e1;
+  --bad:#b42318; --bad-soft:#fdecea; --violet:#6d3fd6; --violet-soft:#f1ebff;
+  --f:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif; --r:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f);font-size:15px;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:var(--blue-ink)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:17px}.brand b{color:var(--blue)}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid var(--line-strong);background:var(--bg);border-radius:8px;padding:7px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--surface)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-ink)}
+.status{font-size:13px;color:var(--ink-3);margin:14px 0 0}
+.status.err{color:var(--bad)}
+.note{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:var(--warn-soft);color:#6b4500;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);text-align:left;cursor:pointer}
+.tile[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.tile b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--ink-2)}
+.tile.open b{color:var(--warn)} .tile.merged b{color:var(--violet)} .tile.closed b{color:var(--ink-3)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px}
+.filters select{padding:9px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg)}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:22px 0 8px;font-weight:700}
+.list{display:flex;flex-direction:column;gap:8px}
+.pr{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--bg)}
+.pr:hover{border-color:var(--line-strong);background:var(--surface)}
+.pr .l1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.pr .t{font-weight:600;margin:4px 0 6px;font-size:15.5px}
+.pr .l3{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.b-open{background:var(--warn-soft);color:var(--warn)}
+.b-merged{background:var(--violet-soft);color:var(--violet)}
+.b-closed{background:var(--surface-2);color:var(--ink-3)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+.b-info{background:var(--surface-2);color:var(--ink-2)}
+.repo{font-weight:700;color:var(--ink-2)}
+.empty{color:var(--ink-3);padding:20px 0}
+dialog{border:none;border-radius:14px;padding:22px;max-width:480px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(17,24,39,.4)}
+dialog h3{margin:0 0 8px}
+dialog p{margin:8px 0;color:var(--ink-2);font-size:14px}
+dialog input{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;margin:8px 0}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.help{font-size:13.5px;color:var(--ink-2)}
+.help ol{padding-left:20px;margin:6px 0}
+@media (max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Suivi des <b>PR</b></div>
+    <div class="actions">
+      <button class="btn" id="cle" type="button">Clé d'accès</button>
+      <button class="btn primary" id="maj" type="button">Actualiser</button>
+    </div>
+  </header>
+
+  <p class="status" id="statut" role="status">Chargement…</p>
+  <div id="notes"></div>
+
+  <div class="tiles" role="group" aria-label="Filtrer par état">
+    <button class="tile open" data-etat="open" aria-pressed="false"><b id="n-open">–</b><span>En attente</span></button>
+    <button class="tile merged" data-etat="merged" aria-pressed="false"><b id="n-merged">–</b><span>Acceptées</span></button>
+    <button class="tile closed" data-etat="closed" aria-pressed="false"><b id="n-closed">–</b><span>Fermées sans suite</span></button>
+    <button class="tile" data-etat="" aria-pressed="true"><b id="n-all">–</b><span>Toutes</span></button>
+  </div>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="Chercher dans les titres…" aria-label="Chercher">
+    <select id="depot" aria-label="Dépôt"><option value="">Tous les dépôts</option></select>
+  </div>
+
+  <div id="contenu"></div>
+</div>
+
+<dialog id="dlg">
+  <h3>Clé d'accès GitHub</h3>
+  <p>Sans clé, l'application montre les dépôts publics (civipedia-territoires, frise-ct). Pour voir aussi <b>civipedia-conseil</b>, qui est privé, ajoutez une clé en lecture seule.</p>
+  <div class="help">
+    <ol>
+      <li>Sur GitHub : <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+      <li>Choisissez les 3 dépôts, puis la permission <b>Pull requests : Read-only</b> (et <b>Contents : Read-only</b>).</li>
+      <li>Copiez la clé et collez-la ici.</li>
+    </ol>
+  </div>
+  <p>La clé reste sur cet appareil uniquement. Elle n'est envoyée qu'à GitHub.</p>
+  <input id="jeton" type="password" autocomplete="off" placeholder="github_pat_…">
+  <div class="row">
+    <button class="btn" id="oublier" type="button">Oublier la clé</button>
+    <button class="btn" id="annuler" type="button">Annuler</button>
+    <button class="btn primary" id="enregistrer" type="button">Enregistrer</button>
+  </div>
+</dialog>
+
+<script>
+const DEPOTS = ['AnalScopie/civipedia-conseil', 'AnalScopie/civipedia-territoires', 'AnalScopie/frise-ct'];
+const K_JETON = 'suivi-pr-jeton', K_DONNEES = 'suivi-pr-donnees';
+const $ = s => document.querySelector(s);
+const etatUI = { etat: '', q: '', depot: '' };
+let donnees = null;
+
+const jeton = () => localStorage.getItem(K_JETON) || '';
+const court = r => r.split('/')[1];
+const jours = d => Math.floor((Date.now() - new Date(d)) / 864e5);
+const date = d => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function gh(chemin) {
+  const h = { Accept: 'application/vnd.github+json' };
+  if (jeton()) h.Authorization = 'Bearer ' + jeton();
+  const r = await fetch('https://api.github.com/' + chemin, { headers: h, cache: 'no-store' });
+  if (!r.ok) { const e = new Error(r.status); e.status = r.status; e.reste = r.headers.get('x-ratelimit-remaining'); throw e; }
+  return r.json();
+}
+
+async function charger() {
+  $('#statut').className = 'status'; $('#statut').textContent = 'Lecture de GitHub…';
+  const notes = [], prs = [];
+  for (const depot of DEPOTS) {
+    try {
+      for (let page = 1; ; page++) {
+        const lot = await gh(`repos/${depot}/pulls?state=all&per_page=100&page=${page}`);
+        lot.forEach(p => prs.push({
+          depot, n: p.number, titre: p.title, url: p.html_url, auteur: p.user && p.user.login,
+          cree: p.created_at, ferme: p.closed_at, fusion: p.merged_at,
+          etat: p.merged_at ? 'merged' : p.state, branche: p.head.ref, base: p.base.ref,
+          brouillon: p.draft, sha: p.head.sha
+        }));
+        if (lot.length < 100) break;
+      }
+    } catch (e) {
+      if (e.status === 404 && !jeton()) notes.push(`<b>${court(depot)}</b> est privé : ajoutez une clé d'accès pour le voir.`);
+      else if (e.status === 403 || e.status === 429) notes.push(`GitHub limite le nombre de lectures sans clé (60 par heure). Réessayez plus tard, ou ajoutez une clé d'accès.`);
+      else if (e.status === 401) notes.push(`La clé d'accès n'est plus valable : remplacez-la.`);
+      else notes.push(`<b>${court(depot)}</b> n'a pas pu être lu (${esc(e.message)}).`);
+    }
+  }
+  // Détails des PR en attente : peut-on les accepter, et de combien sont-elles en retard ?
+  await Promise.all(prs.filter(p => p.etat === 'open').map(async p => {
+    try {
+      let d = await gh(`repos/${p.depot}/pulls/${p.n}`);
+      if (d.mergeable === null) { await new Promise(r => setTimeout(r, 1500)); d = await gh(`repos/${p.depot}/pulls/${p.n}`); }
+      p.fusionnable = d.mergeable; p.etatFusion = d.mergeable_state;
+      p.ajouts = d.additions; p.retraits = d.deletions; p.fichiers = d.changed_files;
+      const c = await gh(`repos/${p.depot}/compare/${encodeURIComponent(p.base)}...${p.sha}`);
+      p.retard = c.behind_by;
+    } catch (e) { /* détails facultatifs */ }
+  }));
+  if (prs.length || !donnees) {
+    donnees = { quand: new Date().toISOString(), prs, notes: [...new Set(notes)] };
+    localStorage.setItem(K_DONNEES, JSON.stringify(donnees));
+  } else {
+    donnees.notes = [...new Set(notes)];
+  }
+  afficher();
+}
+
+function carte(p) {
+  const badgeEtat = { open: '<span class="badge b-open">En attente</span>', merged: '<span class="badge b-merged">Acceptée</span>', closed: '<span class="badge b-closed">Fermée</span>' }[p.etat];
+  const extra = [];
+  if (p.etat === 'open') {
+    if (p.brouillon) extra.push('<span class="badge b-info">Brouillon</span>');
+    if (p.fusionnable === true) extra.push('<span class="badge b-ok">Prête à accepter</span>');
+    if (p.fusionnable === false) extra.push('<span class="badge b-bad">Conflit à résoudre</span>');
+    if (p.retard > 0) extra.push(`<span class="badge ${p.retard > 30 ? 'b-bad' : 'b-info'}">${p.retard} modification${p.retard > 1 ? 's' : ''} de retard sur ${esc(p.base)}</span>`);
+    const a = jours(p.cree);
+    extra.push(`<span class="badge ${a > 21 ? 'b-bad' : 'b-info'}">Ouverte depuis ${a} jour${a > 1 ? 's' : ''}</span>`);
+    if (p.fichiers != null) extra.push(`<span class="badge b-info">${p.fichiers} fichier${p.fichiers > 1 ? 's' : ''} · +${p.ajouts} −${p.retraits}</span>`);
+  } else if (p.etat === 'merged') {
+    extra.push(`<span class="badge b-info">Acceptée le ${date(p.fusion)}</span>`);
+  } else {
+    extra.push(`<span class="badge b-info">Fermée le ${date(p.ferme)}</span>`);
+  }
+  return `<a class="pr" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <div class="l1">${badgeEtat}<span class="repo">${esc(court(p.depot))}</span><span>#${p.n}</span><span>· ouverte le ${date(p.cree)}</span></div>
+    <div class="t">${esc(p.titre)}</div>
+    <div class="l3">${extra.join('')}</div></a>`;
+}
+
+function afficher() {
+  if (!donnees) return;
+  const { prs, notes, quand } = donnees;
+  const compte = e => prs.filter(p => !etatUI.depot || p.depot === etatUI.depot).filter(p => !e || p.etat === e).length;
+  $('#n-open').textContent = compte('open'); $('#n-merged').textContent = compte('merged');
+  $('#n-closed').textContent = compte('closed'); $('#n-all').textContent = compte('');
+  const t = new Date(quand);
+  $('#statut').textContent = `Mis à jour le ${t.toLocaleDateString('fr-FR')} à ${t.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` + (navigator.onLine ? '' : ' · hors connexion');
+  $('#notes').innerHTML = (notes || []).map(n => `<div class="note">${n}</div>`).join('');
+
+  const q = etatUI.q.trim().toLowerCase();
+  const liste = prs
+    .filter(p => !etatUI.etat || p.etat === etatUI.etat)
+    .filter(p => !etatUI.depot || p.depot === etatUI.depot)
+    .filter(p => !q || p.titre.toLowerCase().includes(q) || String(p.n) === q.replace('#', ''));
+
+  const ouvertes = liste.filter(p => p.etat === 'open').sort((a, b) => new Date(a.cree) - new Date(b.cree));
+  const autres = liste.filter(p => p.etat !== 'open').sort((a, b) => new Date(b.ferme) - new Date(a.ferme));
+  let html = '';
+  if (ouvertes.length) html += `<h2>En attente de votre décision (${ouvertes.length})</h2><div class="list">${ouvertes.map(carte).join('')}</div>`;
+  if (autres.length) {
+    const parMois = {};
+    autres.forEach(p => { const m = new Date(p.ferme).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }); (parMois[m] = parMois[m] || []).push(p); });
+    for (const [m, l] of Object.entries(parMois)) html += `<h2>${esc(m)} (${l.length})</h2><div class="list">${l.map(carte).join('')}</div>`;
+  }
+  $('#contenu').innerHTML = html || '<p class="empty">Aucune PR ne correspond.</p>';
+}
+
+// Filtres
+document.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
+  etatUI.etat = b.dataset.etat;
+  document.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', x === b));
+  afficher();
+}));
+$('#q').addEventListener('input', e => { etatUI.q = e.target.value; afficher(); });
+DEPOTS.forEach(d => $('#depot').insertAdjacentHTML('beforeend', `<option value="${d}">${court(d)}</option>`));
+$('#depot').addEventListener('change', e => { etatUI.depot = e.target.value; afficher(); });
+$('#maj').addEventListener('click', charger);
+
+// Clé d'accès
+const dlg = $('#dlg');
+$('#cle').addEventListener('click', () => { $('#jeton').value = jeton(); dlg.showModal(); });
+$('#annuler').addEventListener('click', () => dlg.close());
+$('#enregistrer').addEventListener('click', () => { const v = $('#jeton').value.trim(); v ? localStorage.setItem(K_JETON, v) : localStorage.removeItem(K_JETON); dlg.close(); charger(); });
+$('#oublier').addEventListener('click', () => { localStorage.removeItem(K_JETON); $('#jeton').value = ''; dlg.close(); charger(); });
+
+// Démarrage : dernière copie d'abord, puis lecture en direct
+try { donnees = JSON.parse(localStorage.getItem(K_DONNEES)); } catch (e) {}
+afficher();
+charger().catch(() => { $('#statut').className = 'status err'; $('#statut').textContent = 'GitHub injoignable : affichage de la dernière copie.'; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
