@@ -68,6 +68,176 @@
      }
     ]
    }
+  },
+  "sites_themes": {
+   "vie": [
+    {
+     "nom": "Les États Généraux Communaux",
+     "url": "https://www.lesetatsgenerauxcommunaux.org/",
+     "texte": "Réseau d'assemblées citoyennes communales qui ont rédigé des manifestes locaux pour les municipales de 2026."
+    },
+    {
+     "nom": "Cafés citoyens – La Nouvelle Arcadie",
+     "url": "https://www.cafes-citoyens.fr",
+     "texte": "Fédération de débats publics ouverts à tous, avec une charte commune."
+    },
+    {
+     "nom": "Décider ensemble",
+     "url": "https://www.deciderensemble.com",
+     "texte": "Organise les Rencontres européennes de la participation et un club des élus locaux."
+    },
+    {
+     "nom": "Commission nationale du débat public (CNDP)",
+     "url": "https://www.debatpublic.fr",
+     "texte": "Organise débats publics et concertations sur les grands projets, et désigne des garants."
+    },
+    {
+     "nom": "CIVIPEDIA",
+     "url": "https://civipedia.org",
+     "texte": "Association qui porte cette carte : média, lab, formation et accompagnement à la coopération territoriale."
+    },
+    {
+     "nom": "La Coop des Communs",
+     "url": "https://coopdescommuns.org",
+     "texte": "Association qui relie communs et économie sociale et solidaire, avec chercheurs, militants et acteurs publics."
+    },
+    {
+     "nom": "Laboratoire de la Fraternité",
+     "url": "https://labofraternite.fr",
+     "texte": "Collectif d'organisations qui publie chaque année le Baromètre de la Fraternité."
+    },
+    {
+     "nom": "La Fabrique du Nous",
+     "url": "https://lafabriquedunous.fr/",
+     "texte": "Structure qui anime des démarches collectives, notamment avec des mairies."
+    },
+    {
+     "nom": "Tempoco",
+     "url": "https://tempoco.cc",
+     "texte": "Facilitation de coopérations territoriales, avec des ressources partagées sous licence libre."
+    },
+    {
+     "nom": "FING – Fondation Internet Nouvelle Génération",
+     "url": "https://fing.org",
+     "texte": "Think tank sur les effets sociaux et environnementaux du numérique."
+    },
+    {
+     "nom": "Association des maires de France (AMF)",
+     "url": "https://www.amf.asso.fr",
+     "texte": "Association d'élus ; organise chaque année le Congrès des maires."
+    },
+    {
+     "nom": "Assemblée nationale – Délégation aux collectivités territoriales",
+     "url": "https://www.assemblee-nationale.fr",
+     "texte": "Délégation parlementaire, auteure en 2026 d'un rapport sur la formation des élus locaux."
+    },
+    {
+     "nom": "Conseil de l'Europe",
+     "url": "https://www.coe.int",
+     "texte": "Organisation internationale ; organise le Forum mondial de la démocratie."
+    },
+    {
+     "nom": "Fonds de la Concorde",
+     "url": "https://www.la-concorde.fr/en",
+     "texte": "Fonds qui soutient des actions pour la démocratie, avec un premier ancrage à Nantes."
+    },
+    {
+     "nom": "Saint-Nazaire Agglomération (CARENE)",
+     "url": "https://www.saintnazaireagglo.fr",
+     "texte": "Agglomération voisine de 10 communes autour de Saint-Nazaire."
+    },
+    {
+     "nom": "Cap Atlantique – La Baule-Guérande Agglo",
+     "url": "https://www.cap-atlantique.fr/",
+     "texte": "Agglomération voisine de 15 communes ; partenaire du projet alimentaire Presqu'île – Brière – Estuaires."
+    },
+    {
+     "nom": "Pays de Blain Communauté",
+     "url": "https://www.pays-de-blain.com/",
+     "texte": "Communauté de communes voisine (Blain, Bouvron, La Chevallerais, Le Gâvre)."
+    },
+    {
+     "nom": "Nantes Métropole",
+     "url": "https://metropole.nantes.fr",
+     "texte": "Métropole de Nantes."
+    }
+   ],
+   "enfance": [
+    {
+     "nom": "Couleur Talents",
+     "url": "https://couleur-talents.fr",
+     "texte": "Tiers-lieu et organisme de formation certifié Qualiopi à Saint-Nazaire."
+    },
+    {
+     "nom": "IMT Atlantique",
+     "url": "https://www.imt-atlantique.fr",
+     "texte": "École publique d'ingénieurs (Nantes, Brest, Rennes) : numérique, énergie, environnement."
+    },
+    {
+     "nom": "CNFPT – Pays de la Loire",
+     "url": "https://www.cnfpt.fr",
+     "texte": "Centre national de la fonction publique territoriale : formation des agents des collectivités."
+    }
+   ],
+   "env": [
+    {
+     "nom": "Climate Change Lab",
+     "url": "https://climatechangelab.org",
+     "texte": "Association qui fabrique, apprend et partage des solutions face aux effets du changement climatique."
+    },
+    {
+     "nom": "Géorésilience",
+     "url": "https://georesilience.fr",
+     "texte": "Aide les communes à faire vivre leurs plans de gestion des risques (PCS, DICRIM) : exercices, formation des élus."
+    },
+    {
+     "nom": "LAROBUSTESSE.ORG",
+     "url": "https://larobustesse.org",
+     "texte": "Wiki libre autour de la robustesse (travaux d'Olivier Hamant) : ressources, formations, outils d'animation."
+    },
+    {
+     "nom": "Consortium d'accompagnement des transitions",
+     "url": "https://commun-accompagnement-transitions.org",
+     "texte": "Alliance qui accompagne les transitions dans les territoires par l'intelligence collective."
+    },
+    {
+     "nom": "Plabennec en Transition",
+     "url": "https://www.helloasso.com/associations/plabennec-en-transition",
+     "texte": "Exemple d'association citoyenne du mouvement des Villes en transition (Finistère)."
+    }
+   ],
+   "sante": [
+    {
+     "nom": "Institut de Cancérologie de l'Ouest (ICO)",
+     "url": "https://www.ico-cancer.fr",
+     "texte": "Centre de lutte contre le cancer, à but non lucratif (Angers, Saint-Herblain)."
+    },
+    {
+     "nom": "Restos du Cœur de Loire-Atlantique",
+     "url": "https://www.restosducoeur.org/",
+     "texte": "Aide alimentaire ; un camion itinérant dessert notamment Herbignac, Montoir-de-Bretagne et Saint-Joachim."
+    },
+    {
+     "nom": "Croix-Rouge française – Brière Atlantique",
+     "url": "https://benevolat.croix-rouge.fr/",
+     "texte": "Unité locale : distributions alimentaires ; le site permet de devenir bénévole."
+    },
+    {
+     "nom": "Fondation Afnic pour la solidarité numérique",
+     "url": "https://www.fondation-afnic.fr/",
+     "texte": "Finance des projets où le numérique sert la solidarité (appel 2027 en préparation)."
+    },
+    {
+     "nom": "Cigales À bon port",
+     "url": "https://abonport.cigales-paysdelaloire.fr/",
+     "texte": "Club d'investisseurs citoyens de Saint-Nazaire : prêts à des activités locales utiles, à moins de 25 km."
+    },
+    {
+     "nom": "L'Ouvre-Boîtes",
+     "url": "https://www.ouvre-boites.coop",
+     "texte": "Coopérative d'activité et d'emploi : accompagne la création d'activité en Loire-Atlantique et Vendée."
+    }
+   ]
   }
  },
  {
