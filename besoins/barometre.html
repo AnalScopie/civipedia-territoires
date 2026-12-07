@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baromètre des besoins — Civipédia</title>
+<meta name="description" content="Les besoins confirmés d'un territoire, d'où viennent les signaux et comment ils évoluent, sans note globale.">
+<style>
+:root { --noir:#111; --jaune:#F2D24B; --fond:#F5F6F3; --texte:#17202B; --doux:#4A5563; --trait:#D9DDE3; --bleu:#1D5FA8; --orange:#B9611A; --commune:#E9ECE6; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--fond); color:var(--texte); font:17px/1.45 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { background:var(--noir); color:#fff; display:flex; align-items:center; gap:14px; padding-right:16px; }
+.logo { width:64px; height:64px; background:var(--jaune); color:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; text-decoration:none; }
+.logo b { font-size:28px; line-height:1; } .logo small { font-size:10px; }
+header h1 { font-size:18px; margin:0; line-height:1.2; } header p { margin:2px 0 0; font-size:14px; color:#ddd; }
+main { max-width:860px; margin:0 auto; padding:16px 16px 48px; }
+.intro { margin:4px 0 16px; color:var(--doux); font-size:15.5px; }
+section { background:#fff; border:1px solid var(--trait); border-radius:14px; padding:16px; margin-bottom:14px; }
+h2 { font-size:19px; margin:0 0 6px; }
+.def { color:var(--doux); font-size:14px; margin:0 0 10px; }
+.tuiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.tuile { border:1px solid var(--trait); border-radius:10px; padding:10px 12px; }
+.tuile b { display:block; font-size:28px; line-height:1.1; }
+.tuile span { color:var(--doux); font-size:13.5px; }
+.carte { width:100%; height:auto; display:block; background:#F9FAF7; border-radius:10px; }
+.carte path { stroke:#B8BEB3; stroke-width:.8; vector-effect:non-scaling-stroke; }
+.graphe { width:100%; height:auto; display:block; }
+.graphe text { font-size:11px; fill:var(--doux); }
+.legende { display:flex; gap:16px; font-size:14px; color:var(--doux); flex-wrap:wrap; margin:4px 0; }
+.legende i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--trait); vertical-align:top; }
+th { font-size:12.5px; color:var(--doux); font-weight:600; }
+.barre { display:inline-block; height:9px; background:var(--bleu); border-radius:5px; vertical-align:middle; margin-right:6px; }
+.vide { color:var(--doux); font-style:italic; }
+.besoin { border-top:1px solid var(--trait); padding:12px 0; }
+.besoin:first-of-type { border-top:0; }
+.besoin h3 { margin:0 0 2px; font-size:17px; }
+.meta { color:var(--doux); font-size:14px; }
+.dims { display:grid; grid-template-columns:150px 1fr; gap:3px 10px; font-size:14px; margin-top:6px; max-width:460px; }
+.etiq { display:inline-block; font-size:12.5px; padding:1px 8px; border-radius:10px; background:#E3F1E8; color:#1C5E3C; }
+ul.limites { margin:0; padding-left:20px; color:var(--doux); font-size:15px; }
+details summary { cursor:pointer; font-weight:500; }
+dl { font-size:14.5px; } dt { font-weight:600; margin-top:8px; } dd { margin:2px 0 0; color:var(--doux); }
+footer { text-align:center; color:var(--doux); font-size:13.5px; padding:0 16px 32px; }
+a { color:var(--bleu); }
+@media (max-width:560px) { .dims { grid-template-columns:120px 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="../" aria-label="Accueil Civipédia territoires"><b>C</b><small>Civipedia</small></a>
+  <div><h1 id="titre">Baromètre des besoins</h1><p>Ce qui remonte du territoire, et d'où cela vient</p></div>
+</header>
+<main id="contenu">
+  <p class="intro">Chargement…</p>
+</main>
+<footer>Données préparées par l'équipe Civipédia et relues avant publication. <a href="./">Signaler un besoin</a></footer>
+
+<script>
+(async function () {
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  const libMois = m => MOIS[Number(m.slice(5, 7)) - 1] + ' ' + m.slice(0, 4);
+  const LIB_STATUT = { CONFIRME:'confirmé', TRAITE:'traité', CLOTURE:'clôturé' };
+  const param = new URLSearchParams(location.search).get('t') || 'crossac';
+  const t = /^[a-z0-9-]{1,40}$/.test(param) ? param : 'crossac';
+  const charger = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' : ' + r.status); return r.json(); };
+
+  let terr = null, geo = null, b = null;
+  try { terr = await charger('../territoires/' + t + '.json'); } catch (e) { /* territoire sans fiche : la page reste utilisable */ }
+  try { geo = await charger('../territoires/' + t + '.geo.json'); } catch (e) { /* pas de fond de carte */ }
+  try { b = await charger('donnees/' + t + '.json'); } catch (e) { /* pas encore de baromètre publié */ }
+
+  const nom = (b && b.territoire) || (terr && terr.territoire && terr.territoire.nom) || t;
+  document.title = 'Baromètre des besoins — ' + nom + ' — Civipédia';
+  $('#titre').textContent = 'Baromètre des besoins — ' + nom;
+
+  if (!b) {
+    $('#contenu').innerHTML = '<section><h2>Pas encore de baromètre pour ' + esc(nom) + '</h2><p>Aucun besoin n\'a encore été confirmé et publié pour ce territoire. Cela ne veut pas dire qu\'il n\'y a pas de besoin : la collecte commence.</p><p><a href="./">Signaler un besoin</a></p></section>';
+    return;
+  }
+
+  const df = b.definitions || {};
+  let h = '<p class="intro">Les besoins ci-dessous ont été <b>confirmés par l\'équipe Civipédia</b> à partir de plusieurs sources. Il n\'y a pas de note globale : chaque chiffre est expliqué. Période : ' + esc(libMois(b.periode.debut)) + ' – ' + esc(libMois(b.periode.fin)) + '. Mis à jour le ' + esc(new Date(b.genere_le).toLocaleDateString('fr-FR')) + '.</p>';
+
+  // Chiffres clés
+  h += '<section><h2>En chiffres</h2><div class="tuiles">'
+    + '<div class="tuile"><b>' + b.totaux.besoins + '</b>besoin(s) confirmé(s)<br><span>' + esc(df.confirmes || '') + '</span></div>'
+    + '<div class="tuile"><b>' + b.totaux.signaux + '</b>signaux vérifiés<br><span>Témoignages, documents ou données relus par l\'équipe.</span></div>'
+    + '<div class="tuile"><b>' + b.totaux.sources_independantes + '</b>sources indépendantes<br><span>' + esc(df.sources_independantes || '') + '</span></div>'
+    + '</div></section>';
+
+  // Carte au niveau communal
+  h += '<section><h2>Où</h2><p class="def">Les besoins sont placés au niveau de la commune : leur emplacement exact n\'est pas connu, il n\'est pas inventé.</p>' + carte() + '</section>';
+
+  // Courbe
+  if (b.courbe.length) {
+    h += '<section><h2>Intensité des signaux observés</h2><p class="def">' + esc(df.intensite || '') + '</p>'
+      + '<div class="legende"><span><i style="background:var(--bleu)"></i>signaux du mois</span><span><i style="background:var(--orange)"></i>sources indépendantes du mois</span></div>'
+      + courbe(b.courbe) + '</section>';
+  }
+
+  // Besoins
+  h += '<section><h2>Les besoins confirmés</h2>';
+  if (!b.besoins.length) h += '<p class="vide">Aucun besoin confirmé pour l\'instant. Cela ne veut pas dire qu\'il n\'y en a pas : les signaux sont encore en cours de vérification.</p>';
+  else {
+    h += '<p class="def">Pour chaque besoin : le nombre de sources indépendantes par famille, et le nombre de mois où il a été signalé.</p>';
+    const max = Math.max(1, ...b.besoins.map(x => Math.max(x.dimensions.habitants, x.dimensions.institutions, x.dimensions.donnees_publiques, x.dimensions.acteurs_locaux)));
+    const ligne = (lib, v) => '<span>' + lib + '</span><span>' + (v ? '<span class="barre" style="width:' + Math.round(140 * v / max) + 'px"></span>' + v : '<span class="meta">aucun signal trouvé</span>') + '</span>';
+    b.besoins.forEach(x => {
+      h += '<div class="besoin"><h3>' + esc(x.titre) + '</h3><div class="meta">' + esc(x.theme) + ' · <span class="etiq">' + esc(LIB_STATUT[x.statut] || x.statut) + '</span>'
+        + (x.premier_signal ? ' · signalé de ' + esc(fr(x.premier_signal)) + ' à ' + esc(fr(x.dernier_signal)) : '') + ' · diversité des sources : ' + esc(x.appreciation) + '</div>'
+        + '<div class="dims">' + ligne('Habitants', x.dimensions.habitants) + ligne('Institutions', x.dimensions.institutions) + ligne('Données publiques', x.dimensions.donnees_publiques)
+        + ligne('Acteurs locaux', x.dimensions.acteurs_locaux) + '<span>Persistance</span><span>' + x.dimensions.persistance + ' mois</span></div></div>';
+    });
+  }
+  h += '</section>';
+
+  // Thèmes
+  const maxT = Math.max(1, ...b.themes.map(x => x.signaux));
+  h += '<section><h2>Par thème</h2><p class="def">' + esc(df.absence || '') + '</p><table><tr><th>Thème</th><th>Signaux vérifiés</th><th>Besoins confirmés</th></tr>'
+    + b.themes.map(x => '<tr><td>' + esc(x.theme) + '</td><td>' + (x.signaux ? '<span class="barre" style="width:' + Math.round(120 * x.signaux / maxT) + 'px"></span>' + x.signaux : '<span class="meta">aucun signal trouvé</span>') + '</td><td>' + x.besoins + '</td></tr>').join('')
+    + '</table></section>';
+
+  // Limites et définitions
+  h += '<section><h2>À savoir</h2><ul class="limites">' + b.limites.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>'
+    + '<details style="margin-top:10px"><summary>Comment chaque chiffre est calculé</summary><dl>'
+    + Object.keys(df).map(k => '<dt>' + esc(k.replace(/_/g, ' ')) + '</dt><dd>' + esc(df[k]) + '</dd>').join('') + '</dl></details></section>';
+
+  $('#contenu').innerHTML = h;
+
+  function fr(d) { return d ? d.split('-').reverse().join('/') : '?'; }
+
+  function courbe(points) {
+    const L = 760, H = 220, g = 34, d = 30, hh = 20, bas = 30;
+    const max = Math.max(1, ...points.map(p => p.signaux));
+    const x = i => g + (points.length === 1 ? (L - g - d) / 2 : i * (L - g - d) / (points.length - 1));
+    const y = v => H - bas - v * (H - bas - hh) / max;
+    const serie = (cle, coul) => '<polyline fill="none" stroke="' + coul + '" stroke-width="2.5" points="' + points.map((p, i) => x(i) + ',' + y(p[cle])).join(' ') + '"/>'
+      + points.map((p, i) => '<circle cx="' + x(i) + '" cy="' + y(p[cle]) + '" r="3.5" fill="' + coul + '"><title>' + libMois(p.mois) + ' : ' + p[cle] + '</title></circle>').join('');
+    const pas = Math.ceil(points.length / 12);
+    let s = '<svg class="graphe" viewBox="0 0 ' + L + ' ' + H + '" role="img" aria-label="Signaux vérifiés par mois">';
+    [0, Math.round(max / 2), max].forEach(v => { s += '<line x1="' + g + '" x2="' + (L - d) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#E5E8EC"/><text x="' + (g - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>'; });
+    points.forEach((p, i) => { if (i % pas === 0) s += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle">' + libMois(p.mois) + '</text>'; });
+    return s + serie('signaux', '#1D5FA8') + serie('sources_independantes', '#B9611A') + '</svg>';
+  }
+
+  function carte() {
+    if (!geo || !geo.communes) return '<p class="vide">Fond de carte indisponible pour ce territoire.</p>';
+    const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const cible = geo.communes.filter(c => norm(c.n) === norm(nom));
+    if (!cible.length) return '<p class="def">Ce territoire regroupe plusieurs communes : les besoins sont rattachés au territoire entier (' + esc(nom) + ').</p>';
+    const pts = c => (c.r || []).flat();
+    const tous = cible.flatMap(pts);
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    tous.forEach(([lo, la]) => { x0 = Math.min(x0, lo); x1 = Math.max(x1, lo); y0 = Math.min(y0, la); y1 = Math.max(y1, la); });
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, k = Math.cos(cy * Math.PI / 180);
+    const demi = Math.max((x1 - x0) * k, y1 - y0) * 1.05;          // la commune et ses voisines immédiates
+    const W = 760, H = 420, ech = Math.min(W, H) / (2 * demi);
+    const px = lo => W / 2 + (lo - cx) * k * ech, py = la => H / 2 - (la - cy) * ech;
+    const chemin = c => (c.r || []).map(r => 'M' + r.map(([lo, la]) => px(lo).toFixed(1) + ',' + py(la).toFixed(1)).join('L') + 'Z').join('');
+    let s = '<svg class="carte" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Carte de ' + esc(nom) + ' et des communes voisines">';
+    geo.communes.forEach(c => {
+      const dedans = cible.indexOf(c) >= 0;
+      const d = chemin(c); if (!d) return;
+      s += '<path d="' + d + '" fill="' + (dedans ? '#F2D24B' : 'var(--commune)') + '"><title>' + esc(c.n) + '</title></path>';
+    });
+    geo.communes.forEach(c => {
+      const ps = pts(c); if (!ps.length) return;
+      const mx = ps.reduce((a, p) => a + p[0], 0) / ps.length, my = ps.reduce((a, p) => a + p[1], 0) / ps.length;
+      const X = px(mx), Y = py(my);
+      if (X < 20 || X > W - 20 || Y < 12 || Y > H - 12) return;
+      if (cible.indexOf(c) >= 0) {
+        s += '<circle cx="' + X + '" cy="' + Y + '" r="26" fill="#111"/><text x="' + X + '" y="' + (Y + 7) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#F2D24B">' + b.totaux.besoins + '</text>'
+          + '<text x="' + X + '" y="' + (Y + 46) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#111">' + esc(c.n) + ' · ' + b.totaux.besoins + ' besoin(s) confirmé(s)</text>';
+      } else s += '<text x="' + X + '" y="' + Y + '" text-anchor="middle" font-size="11" fill="#7A8494">' + esc(c.n) + '</text>';
+    });
+    return s + '</svg>';
+  }
+})();
+</script>
+</body>
+</html>
