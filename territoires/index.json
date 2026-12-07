@@ -57,7 +57,17 @@
      "theme": "Pouvoir d'achat",
      "libelle": "Le pouvoir d'achat"
     }
-   ]
+   ],
+   "liens": {
+    "titre": "Dispositifs d'utilisateurs",
+    "elements": [
+     {
+      "nom": "Les Chroniques métastatiques",
+      "url": "https://leschroniquesmetastatiques.lepodcast.fr/",
+      "texte": "Podcast"
+     }
+    ]
+   }
   }
  },
  {
