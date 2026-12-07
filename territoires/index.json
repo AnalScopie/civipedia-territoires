@@ -160,6 +160,11 @@
      "nom": "Nantes Métropole",
      "url": "https://metropole.nantes.fr",
      "texte": "Métropole de Nantes."
+    },
+    {
+     "nom": "Horizon Libre",
+     "url": "https://horizon-libre.fr",
+     "texte": "Cabinet de conseil, s'adresse aux structures (collectivités, associations, entreprises) : coopération, gouvernance de projet et facilitation."
     }
    ],
    "enfance": [
@@ -204,6 +209,16 @@
      "nom": "Plabennec en Transition",
      "url": "https://www.helloasso.com/associations/plabennec-en-transition",
      "texte": "Exemple d'association citoyenne du mouvement des Villes en transition (Finistère)."
+    },
+    {
+     "nom": "Systemik Impact",
+     "url": "https://www.systemik-impact.com",
+     "texte": "Cabinet de conseil, s'adresse aux structures (collectivités, associations, entreprises) : sensibilisation et accompagnement à la transformation écologique."
+    },
+    {
+     "nom": "Act4Global Impact",
+     "url": "https://act4globalimpact.fr",
+     "texte": "Cabinet de conseil, s'adresse aux structures (collectivités, associations, entreprises) : innovation durable alignée sur les objectifs de développement durable."
     }
    ],
    "sante": [
@@ -236,6 +251,11 @@
      "nom": "L'Ouvre-Boîtes",
      "url": "https://www.ouvre-boites.coop",
      "texte": "Coopérative d'activité et d'emploi : accompagne la création d'activité en Loire-Atlantique et Vendée."
+    },
+    {
+     "nom": "Milie D.",
+     "url": "https://milied.fr",
+     "texte": "Cabinet de conseil, s'adresse aux structures (collectivités, associations, entreprises) : accompagnement des équipes, qualité de vie au travail."
     }
    ]
   }
