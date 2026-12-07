@@ -88,6 +88,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .it .t{font-weight:600;line-height:1.3}
 .it .s{color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:2px}
 .empty{padding:20px 16px;color:var(--ink-2)}
+.grands{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.grand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 12px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--bg);cursor:pointer;min-height:104px;color:inherit;font:inherit}
+.grand:hover,.grand:focus-visible{border-color:var(--gc);box-shadow:0 0 0 1px var(--gc)}
+.grand .gi{font-size:24px;line-height:1}
+.grand .gn{font-weight:700;font-size:14.5px;line-height:1.25}
+.grand .gc{color:var(--ink-2);font-size:12.5px;margin-top:auto}
 
 /* Sujets et repères */
 .below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:28px}
@@ -542,7 +548,7 @@ const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString("fr-FR", {
 
 let terrS = 1;
 let T = null, GEO = null, byId = {}, liensBy = {}, OBSX = {}, INDX = {};
-const st = { cats:new Set(ORDER), dom:"", zone:"", q:"", commune:null };
+const st = { cats:new Set(ORDER), dom:"", zone:"", q:"", commune:null, grand:"" };
 
 async function loadJSON(u){ const r = await fetch(u); if(!r.ok) throw new Error(u + " : " + r.status); return r.json(); }
 
@@ -568,7 +574,7 @@ async function openTerritory(entry, page = "une"){
   INDX = Object.fromEntries((T.indicateurs || []).map(i => [i.id, i]));
   liensBy = {};
   for (const l of T.liens) { (liensBy[l.a] ||= []).push({other:l.b, t:l.t, dir:1}); (liensBy[l.b] ||= []).push({other:l.a, t:l.t, dir:-1}); }
-  Object.assign(st, { cats:new Set(ORDER), dom:"", zone:"", q:"", commune:null });
+  Object.assign(st, { cats:new Set(ORDER), dom:"", zone:"", q:"", commune:null, grand:"" });
   $("#q").value = "";
   document.title = "Découvrir " + T.territoire.nom;
   $("#title").textContent = T.territoire.nom;
@@ -693,8 +699,24 @@ function haystack(i){
   if (i.porteurs) i.porteurs.forEach(p => byId[p.id] && parts.push(byId[p.id].nom));
   return norm(parts.join(" "));
 }
+/* Grandes cases : regroupent les sujets Civipédia pour alléger la liste « Tout » */
+const GRANDS = [
+  {nom:"Vie locale, associations et culture", ic:"🏛️", c:"#7c3aed", doms:["Gouvernance, finances publiques et action collective","Vivre ensemble","Culture, patrimoine et création","Adelphité"]},
+  {nom:"Enfance et éducation", ic:"🎒", c:"#d97706", doms:["Éducation"]},
+  {nom:"Se déplacer", ic:"🚌", c:"#2563eb", doms:["Mobilités"]},
+  {nom:"Environnement et eau", ic:"🌳", c:"#16a34a", doms:["Environnement","Accès à l'eau","Résilience"]},
+  {nom:"Santé, solidarité et emploi", ic:"🤝", c:"#db2777", doms:["Santé","Justice sociale","Emploi","Logement","Économie locale et tissu productif","Pouvoir d'achat","Démographie et dynamiques territoriales"]},
+];
+const ALL_DOMS = new Set(GRANDS.flatMap(g => g.doms));
+const AUTRES = {nom:"Autres", ic:"📌", c:"#6b7280", doms:[]};
+function inGrand(i, nom){
+  const cs = i.cats || [];
+  if (nom === AUTRES.nom) return !cs.some(c => ALL_DOMS.has(c));
+  const g = GRANDS.find(x => x.nom === nom); return !!g && cs.some(c => g.doms.includes(c));
+}
 function pass(i, skip){
   if (FOCUS && !FOCUS.has(i.id)) return false;
+  if (st.grand && !FOCUS && !inGrand(i, st.grand)) return false;
   if (skip !== "cat" && !st.cats.has(i.k)) return false;
   if (skip !== "dom" && st.dom && !(i.cats||[]).includes(st.dom)) return false;
   if (skip !== "zone" && st.zone && i.zone !== st.zone) return false;
@@ -758,10 +780,19 @@ function renderList(vis){
     const off = vis.filter(i => !i.com && !i.pt).length;
     const placed = FOCUS ? vis.filter(i => i.pt).length : 0, sansPt = vis.length - placed;
     head = FOCUS ? `<div><h2>${esc(UNE.liste_titre || (byId[UNE.projet] || {}).nom || T.territoire.nom)}</h2><p>${placed} lieu${placed > 1 ? "x" : ""} sur la carte${sansPt ? `, ${sansPt} sans adresse précise` : ""}. Touchez-en un pour le détail.</p></div>`
+      : st.grand ? `<button class="back" type="button" id="back">← Thèmes</button><div><h2>${esc(st.grand)}</h2><p>${vis.length} élément${vis.length>1?"s":""} ; la carte ne montre que ce thème</p></div>`
       : `<div><h2>${vis.length} élément${vis.length>1?"s":""}</h2><p>${off ? `dont ${off} sans point sur la carte (services, projets, organismes couvrant le territoire)` : "Tous situés sur la carte"}</p></div>`;
   }
   $("#sidehead").innerHTML = head;
-  const b = $("#back"); if (b) b.onclick = () => { st.commune = null; render(); };
+  const b = $("#back"); if (b) b.onclick = () => { if (st.commune) st.commune = null; else st.grand = ""; render(); };
+  if (!FOCUS && !st.commune && !st.grand && !st.q && !st.dom) {
+    const tiles = [...GRANDS, AUTRES].map(g => ({g, n: vis.filter(i => inGrand(i, g.nom)).length})).filter(x => x.n);
+    $("#sidehead").innerHTML = `<div><h2>${vis.length} élément${vis.length>1?"s":""}</h2><p>Choisissez un grand thème, ou cherchez un nom ci-dessus.</p></div>`;
+    $("#list").innerHTML = `<div class="grands">` + tiles.map(({g, n}) =>
+      `<button type="button" class="grand" data-grand="${esc(g.nom)}" style="--gc:${g.c}"><span class="gi" aria-hidden="true">${g.ic}</span><span class="gn">${esc(g.nom)}</span><span class="gc">${n} élément${n>1?"s":""}</span></button>`).join("") + `</div>`;
+    $("#list").querySelectorAll(".grand").forEach(x => x.onclick = () => { st.grand = x.dataset.grand; render(); $("#list").scrollTop = 0; });
+    return;
+  }
   if (!rows.length) { $("#list").innerHTML = `<div class="empty">Aucun élément ne correspond. Essayez un autre mot ou cliquez sur « Tout afficher ».</div>`; return; }
   $("#list").innerHTML = ORDER.map(k => {
     const g = rows.filter(i => i.k === k).sort((a,b) => a.nom.localeCompare(b.nom,"fr"));
@@ -1024,7 +1055,7 @@ $("#topics").addEventListener("click", e => { const b = e.target.closest(".topic
 $("#fdom").onchange = e => { st.dom = e.target.value; render(); };
 $("#fzone").onchange = e => { st.zone = e.target.value; st.commune = null; render(); };
 let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); render(); }, 120); });
-$("#reset").onclick = () => { Object.assign(st, {cats:new Set(ORDER), dom:"", zone:"", q:"", commune:null}); $("#q").value = ""; view = {...home}; applyView(); render(); };
+$("#reset").onclick = () => { Object.assign(st, {cats:new Set(ORDER), dom:"", zone:"", q:"", commune:null, grand:""}); $("#q").value = ""; view = {...home}; applyView(); render(); };
 
 /* ---------- 7. Couche « comprendre » : coup d'œil, thèmes, cartes d'identité, couverture ----------
    Tout vient de T.observations, T.indicateurs, T.couverture… produits par le script de génération
