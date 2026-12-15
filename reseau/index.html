@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Tissage du réseau Civipédia</title>
 <link rel="icon" href="logo-civipedia.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05080f">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Réseau Civipédia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -258,6 +265,12 @@ dedans.forEach(n => {
 labels(ig, projIn, dedans, 5, 12);
 inset.append("text").attr("class", "inset-title").attr("x", IN.x + 16).attr("y", IN.y + 22).text("France et Belgique");
 })();
+</script>
+<script>
+/* Application installable : seulement sur GitHub Pages, jamais dans l'accès réservé (script Google). */
+if ('serviceWorker' in navigator && window.top === window.self && /github\.io$/.test(location.hostname)) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 </script>
 </body>
 </html>
