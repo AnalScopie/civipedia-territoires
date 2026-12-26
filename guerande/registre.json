@@ -1,0 +1,57 @@
+[
+ {
+  "id": "guerande",
+  "nom": "Guérande",
+  "data": "donnees.json",
+  "geo": "contours.json",
+  "instantane": "2026-12-26 (données publiques INSEE, IGN, Sirene et Ville de Guérande, première version)",
+  "une": {
+   "onglet": "La cité",
+   "surtitre": "Guérande · Pays Blanc et marais salants",
+   "titre": "Les associations et services de Guérande",
+   "texte": "Les associations, écoles, services et lieux de la commune sur la carte. Touchez un point pour voir sa fiche.",
+   "donnees": [
+    {
+     "theme": "Démographie et dynamiques territoriales",
+     "libelle": "Les habitants"
+    },
+    {
+     "theme": "Logement",
+     "libelle": "Le logement"
+    },
+    {
+     "theme": "Emploi",
+     "libelle": "L'emploi"
+    },
+    {
+     "theme": "Pouvoir d'achat",
+     "libelle": "Le pouvoir d'achat"
+    },
+    {
+     "theme": "Éducation",
+     "libelle": "L'école"
+    },
+    {
+     "theme": "Santé",
+     "libelle": "La santé"
+    },
+    {
+     "theme": "Vivre ensemble",
+     "libelle": "La vie locale"
+    }
+   ],
+   "liste_titre": "Associations et services",
+   "legende": "Association, service ou lieu",
+   "liens": {
+    "titre": "Pour aller plus loin",
+    "elements": [
+     {
+      "nom": "Les associations par thème",
+      "url": "https://analscopie.github.io/civipedia-territoires/guerande/associations/",
+      "texte": "322 structures classées par domaine"
+     }
+    ]
+   }
+  }
+ }
+]
