@@ -1,0 +1,44 @@
+/* Charte de la carte de Guérande : un village peint, derrière ses remparts et devant les salines. Aplats de terre cuite, d'ocre et de rose,
+   volets bleus, hachures à l'encre, titre en lettres d'enseigne de café. Aucune image source n'est reproduite. */
+:root{
+  --bg:#FFFBF4; --surface:#FBF1E2; --surface-2:#F4E3CB; --line:#E5CFB2; --line-strong:#C9A98A;
+  --ink:#2A2326; --ink-2:#574749; --ink-3:#705E5C;
+  --blue:#2F6FA8; --blue-soft:#E1ECF3; --blue-ink:#235A8B; --green-ink:#7E2F3B;
+  --k-acteur:#4C9A98; --k-organisation:#B4553F; --k-ressource:#2F6FA8; --k-projet:#7E2F3B; --k-evenement:#D8921F;
+  --land:#F7EBDA; --land-home:#F3D3C6; --land-line:rgba(90,60,50,.3); --home-line:#7E2F3B; --ring:rgba(126,47,59,.45); --sea:#EFE6DA;
+  --ok:#4C9A98; --ok-soft:#E3F0EE; --r:4px;
+  --f-ens:"Londrina Solid","Arial Narrow",Impact,sans-serif;
+}
+h1,h2,.gl-card b,.fact b,.brand,.dbtn b,.grand .gn,.big{font-family:var(--f-ens);font-weight:400!important;letter-spacing:.01em!important}
+.topbar{border:0}.brand{font-size:22px}.brand b{color:var(--green-ink);font-weight:400}
+.village{margin-inline:calc(50% - 50vw);height:clamp(120px,19vw,250px);background:#F3DDD6 url(village.svg) center bottom/cover;border-bottom:3px solid var(--ink)}
+/* L'enseigne */
+.une-head,.hero{position:relative;margin-inline:calc(50% - 50vw);padding:16px max(20px,calc(50vw - 640px)) 18px;background:#7E2F3B;color:#FBE7BE;margin-bottom:18px}
+.une-head h1,.hero h1{color:#F6C766;font-size:clamp(34px,6vw,58px)!important;line-height:1!important}
+.une-head .kick,.une-head p,.hero p,.fact span{color:#FBE7BE!important}
+.une-head .kick{letter-spacing:0;text-transform:none;font-size:15px;font-weight:600}
+.fact b{color:#fff;font-size:32px}.fact.clk:hover b{color:#F6C766}
+.pages{border:2px solid var(--ink);border-radius:4px}.pages button{padding:10px 14px;font-size:15px}.pages button+button{border-left:2px solid var(--ink)}
+.pages button[aria-pressed="true"]{background:#E2A53C;color:var(--ink)}
+.mapbox,.side,.explore,.panel,.blk,.gl-theme,.contrib,.frise .fr-scroll{border:2px solid var(--ink)}
+.ctl button{border:2px solid var(--ink);background:#fff;width:42px;height:42px}
+#gtiles{filter:sepia(.2) saturate(.65) brightness(1.04)}
+.glance-head h2,.panel h2,.contrib-head h2,.insc h2,.frise h2,.donnees h2,.blk>h2,.side h2,.sheet h2{font-size:28px;line-height:1.05}
+.side h2{font-size:24px}
+.grp,.gl-theme h3,.sec h3,.match h3,.unk h3,.rep h3{letter-spacing:0;text-transform:none;font-size:14.5px}
+.it .t{color:var(--ink)}
+.gl-card b{font-size:30px;color:var(--green-ink)}
+.gl-card small,.gl-card .more,.qrow small,.obsr small,.caveat,.idnote{font-size:13px}
+.legend{border:2px solid var(--ink);border-radius:4px;font-size:13px}.mapbox .legend svg{flex:none;width:16px;height:18px}
+/* Boutons : façades de couleur, l'une après l'autre */
+.dbtn{border:2px solid var(--ink);border-radius:4px;min-height:84px}
+.dbtn b{font-size:23px;line-height:1.05;color:inherit}.dbtn span{color:inherit;font-size:14px}
+.dbtn:nth-child(5n+1){background:#B4553F;color:#fff}.dbtn:nth-child(5n+2){background:#E2A53C;color:#2A2326}.dbtn:nth-child(5n+3){background:#2A628F;color:#fff}.dbtn:nth-child(5n+4){background:#EDB9AC;color:#2A2326}.dbtn:nth-child(5n+5){background:#7E2F3B;color:#fff}
+.dbtn b,.dbtn.tout b{color:inherit!important}.dbtn:hover,.dbtn:focus-visible{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+.dbtn:hover:nth-child(5n+1){background:#A34A36}.dbtn:hover:nth-child(5n+2){background:#D99A2E}.dbtn:hover:nth-child(5n+3){background:#24557D}.dbtn:hover:nth-child(5n+4){background:#E5AB9D}.dbtn:hover:nth-child(5n+5){background:#6E2832}
+.grand:nth-child(4n+1){--gc:#7E2F3B!important}.grand:nth-child(4n+2){--gc:#E2A53C!important}.grand:nth-child(4n+3){--gc:#4C9A98!important}.grand:nth-child(4n+4){--gc:#B4553F!important}
+.grand{border:2px solid var(--ink);border-radius:4px;border-bottom:8px solid var(--gc)}.grand .gn{font-size:20px;line-height:1.05}
+.go,.insc .go,.pwa-bar .go{background:#2A628F;color:#fff;border-color:#2A628F;border-radius:4px}.go:hover{background:#7E2F3B}
+.pwa-bar{border:2px solid var(--ink)!important;border-radius:4px!important}
+.fr-c{border:2px solid var(--ink);border-radius:4px}.fr-c .d,.fr-auj-l,.fr-mois{letter-spacing:0;text-transform:none;font-size:13px}.fr-c .d{color:#7E2F3B}
+@media (max-width:620px){.une-head{padding-block:12px}.une-head .kick{font-size:14px}.village{height:118px;background-size:auto 150px}}
