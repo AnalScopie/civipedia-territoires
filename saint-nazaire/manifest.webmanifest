@@ -1,0 +1,33 @@
+{
+  "name": "Saint-Nazaire — carte des associations et services",
+  "short_name": "Saint-Nazaire",
+  "description": "Associations, écoles, services, lieux et chiffres de Saint-Nazaire (Loire-Atlantique), avec leurs sources.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFBF4",
+  "theme_color": "#7E2F3B",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
