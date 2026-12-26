@@ -6,14 +6,14 @@
 <title>Carte des associations</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Londrina+Solid&display=swap">
 <style>
 /* VOICE : outil citoyen, sobre et lisible, dans l'esprit Civipédia sans effet futuriste.
    IDEA : un plan de ville annoté, comme un plan de quartier affiché en mairie.
    PICTURE : la carte elle-même, en grand.
    COLOUR/TYPE : bleu nuit #0F1B2D et jaune Civipédia #F2C230 pour le cadre ; couleurs de domaine du référentiel ; Figtree.
    LAYOUT : panneau de filtres à gauche, carte à droite ; sur téléphone, carte en haut et filtres repliables dessous. */
-:root{--nuit:#0F1B2D;--nuit2:#1B2A41;--jaune:#F2C230;--bg:#F6F7F9;--ink:#1A2230;--mute:#5B6577;--line:#E2E6EC;--card:#fff}
+:root{--nuit:#7E2F3B;--nuit2:#5F2430;--jaune:#F6C766;--bg:#FBF1E2;--ink:#2A2326;--mute:#6A5856;--line:#E5CFB2;--card:#FFFBF4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{font:15px/1.45 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
@@ -53,7 +53,7 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
 .note{margin-top:16px;font-size:13px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 12px}
 .note b{color:var(--ink)}
 /* Carte */
-.leaflet-tile-pane{filter:saturate(.55) brightness(1.04) contrast(.95)}
+.leaflet-tile-pane{filter:sepia(.2) saturate(.65) brightness(1.04)}
 .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0005}
 .pin.etab{border-radius:2px;transform:rotate(45deg)}
 .clu{background:var(--nuit);color:#fff;border:3px solid var(--jaune);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 2px 6px #0004}
@@ -72,13 +72,20 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
  header .sep,header h1 small{display:none}
  header{gap:10px;padding:8px 12px}header .logo{font-size:15px;flex:none}header h1{font-size:14px}header .proto{font-size:11px;padding:2px 8px}
 }
+/* Charte de Maël-Carhaix : village peint, voir ../charte.css */
+header{border-bottom:3px solid var(--ink)}header h1{font:400 24px/1.05 "Londrina Solid","Arial Narrow",sans-serif;color:var(--jaune)}header h1 small{font:400 14px/1.3 Figtree,sans-serif;color:#FBE7BE}
+header .logo,.count{font-family:"Londrina Solid","Arial Narrow",sans-serif;font-weight:400}.count{font-size:38px;color:var(--nuit)}.count span{font:400 14px Figtree,sans-serif}
+header a.retour{margin-left:auto;color:#fff;font-size:14px;padding:12px 4px;white-space:nowrap}
+aside::before{content:"";display:block;height:92px;margin:-16px -16px 14px;background:url(../village.svg) center bottom/auto 130px;border-bottom:3px solid var(--ink)}
+.btn{border:2px solid var(--ink);border-radius:4px}.search{border:2px solid var(--ink);border-radius:4px;background:#fff}
+@media(max-width:760px){header h1{font-size:20px}header .logo{display:none}aside::before{display:none}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">CIVIPEDIA</div><div class="sep"></div>
  <h1><span id="titre">Associations et structures</span><small>Vie associative par domaine, à partir des registres publics</small></h1>
- <div class="proto">Prototype</div>
+ <a class="retour" href="../">Toute la carte</a>
 </header>
 <div class="app">
 <aside>
@@ -109,7 +116,7 @@ const TAXO=D.taxo, PTS=D.points, COM=D.commune;
 document.title='Carte des associations – '+COM.nom;
 document.getElementById('titre').textContent='Associations et structures – '+COM.nom;
 document.getElementById('import').textContent=COM.import;
-const COL={"Social et vie de quartier":"#E3A91B","Éducation et jeunesse":"#3B82F6","Seniors":"#8B5CF6","Santé et médico-social":"#E5484D","Insertion et emploi":"#F97316","Arts et culture":"#DB2777","Sports et loisirs":"#16A34A","Mobilité":"#0891B2","Citoyenneté et environnement":"#A0785A","Autres":"#94A3B8","À vérifier":"#64748B"};
+const COL={"Social et vie de quartier":"#E2A53C","Éducation et jeunesse":"#2F6FA8","Seniors":"#7D5F92","Santé et médico-social":"#D13F34","Insertion et emploi":"#E57F45","Arts et culture":"#C2607E","Sports et loisirs":"#6E8F3F","Mobilité":"#3E9A98","Citoyenneté et environnement":"#7A4E34","Autres":"#8F8784","À vérifier":"#64748B"};
 const PRIO=["Social et vie de quartier","Éducation et jeunesse","Seniors","Santé et médico-social","Insertion et emploi","Arts et culture","Mobilité"];
 const DOMS=["Social et vie de quartier","Éducation et jeunesse","Seniors","Santé et médico-social","Insertion et emploi","Arts et culture","Mobilité","Sports et loisirs","Citoyenneté et environnement","Autres","À vérifier"];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

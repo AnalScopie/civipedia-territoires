@@ -1,7 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F5BFF"><link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Maël-Carhaix"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7E2F3B"><link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Maël-Carhaix"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Carte de Maël-Carhaix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400&family=Public+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout : vue de découverte. En-tête court, barre d'exploration (recherche + 5 catégories), carte et liste côte à côte, puis grands sujets et repères. Thème clair, charte Civipedia (fond blanc, bleu #1F5BFF, vert #199C68). */
 :root{
@@ -350,6 +350,7 @@ a.dbtn{text-decoration:none}
 .fr-empty{color:var(--ink-3);font-size:14px}
 </style>
 
+<link rel="stylesheet" href="charte.css">
 <div class="wrap">
   <div class="topbar">
     <div class="brand"><b>Civipedia</b> · carte territoriale</div>
@@ -362,6 +363,8 @@ a.dbtn{text-decoration:none}
       <a class="insc-btn" href="#inscription" id="insc-top" hidden></a>
     </div>
   </div>
+
+  <div class="village" aria-hidden="true"></div>
 
   <div id="une" hidden>
     <section class="une-head">
@@ -535,11 +538,11 @@ a.dbtn{text-decoration:none}
 /* ---------- 1. Socle : registre des territoires et données publiées ---------- */
 const REGISTRY = "registre.json";
 const CATS = {
-  acteur:{label:"Acteurs",one:"Acteur",color:"var(--k-acteur)",hex:"#1F5BFF"},
-  organisation:{label:"Organisations",one:"Organisation",color:"var(--k-organisation)",hex:"#d99400"},
-  ressource:{label:"Ressources et lieux",one:"Ressource / lieu",color:"var(--k-ressource)",hex:"#199C68"},
-  projet:{label:"Projets",one:"Projet",color:"var(--k-projet)",hex:"#e8613a"},
-  evenement:{label:"Événements",one:"Événement",color:"var(--k-evenement)",hex:"#8b5cf6"}
+  acteur:{label:"Acteurs",one:"Acteur",color:"var(--k-acteur)",hex:"#4C9A98"},
+  organisation:{label:"Organisations",one:"Organisation",color:"var(--k-organisation)",hex:"#B4553F"},
+  ressource:{label:"Ressources et lieux",one:"Ressource / lieu",color:"var(--k-ressource)",hex:"#2F6FA8"},
+  projet:{label:"Projets",one:"Projet",color:"var(--k-projet)",hex:"#7E2F3B"},
+  evenement:{label:"Événements",one:"Événement",color:"var(--k-evenement)",hex:"#E2A53C"}
 };
 const ORDER = Object.keys(CATS);
 const $ = s => document.querySelector(s);
@@ -768,7 +771,7 @@ function render(){
 
 function renderLegend(){
   const tr = (T.traces || []).filter(t => !FOCUS || t.projet === UNE.projet).map(t => `<div><i style="background:${esc(t.couleur)};height:4px;border-radius:2px"></i>${esc(t.nom)}</div>`).join("");
-  $("#legend").innerHTML = FOCUS ? tr + `<div><i style="background:#fff;border:2px solid #111827;box-sizing:border-box"></i>${esc(UNE.legende || "Arrêt, école, garage")}</div>`
+  $("#legend").innerHTML = FOCUS ? tr + ORDER.filter(k => T.items.some(i => i.k === k)).map(k => `<div><svg width="16" height="18" viewBox="-8 -10 16 19" aria-hidden="true"><path d="M-7 8V-2L0 -9L7 -2V8Z" fill="${CATS[k].hex}" stroke="#2A2326" stroke-width="1.8"/></svg>${k === "organisation" ? "Association, organisme" : k === "ressource" ? "Lieu, service" : CATS[k].one}</div>`).join("")
     : ORDER.filter(k => k !== "projet").map(k => `<div><i style="background:${CATS[k].color}"></i>${CATS[k].label}</div>`).join("") + tr +
       `<div style="color:var(--ink-3)">Cercle = tout ce qui est rattaché à une commune</div>`;
   $("#hint").hidden = !!FOCUS;
@@ -960,7 +963,7 @@ function drawMarkers(vis){
     const [x,y] = pos.get(i.id);
     const nom = FOCUS ? i.nom.replace(/^Arrêt [^–]+– /, "") : i.nom, lb = [x + 10, y - 7, x + 12 + nom.length * 6.2, y + 7];
     const label = view.s >= 140 && !hits(lb); if (label) boxes.push(lb);
-    h += `<g class="bub" tabindex="0" role="button" data-id="${esc(i.id)}" aria-label="${esc(i.nom)}"><circle class="hit" cx="${x}" cy="${y}" r="${FOCUS ? 7 : 8}" fill="${FOCUS ? "#ffffff" : CATS[i.k].hex}" stroke="${FOCUS ? "#111827" : "#ffffff"}" stroke-width="${FOCUS ? 2.5 : 2}"/>
+    h += `<g class="bub" tabindex="0" role="button" data-id="${esc(i.id)}" aria-label="${esc(i.nom)}"><circle class="hit" cx="${x}" cy="${y}" r="12" fill="transparent"/><path d="M${x-7} ${y+8}V${y-2}L${x} ${y-9}L${x+7} ${y-2}V${y+8}Z" fill="${CATS[i.k].hex}" stroke="#2A2326" stroke-width="1.8" stroke-linejoin="round"/><path d="M${x-2} ${y+8}V${y+2}h4V${y+8}Z" fill="#FFFBF4"/>
       ${label ? `<text x="${x+12}" y="${y+4}" font-size="11.5" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">${esc(nom)}</text>` : ""}<title>${esc(i.nom)}</title></g>`;
   }
   gMark.innerHTML = h;

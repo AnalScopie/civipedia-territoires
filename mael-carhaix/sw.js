@@ -1,7 +1,7 @@
 // Civipédia — service worker de la carte de Maël-Carhaix (application installable).
 // Le réseau d'abord : la copie locale ne sert que hors connexion.
-const CACHE = 'civipedia-mael-carhaix-v1';
-const BASE = ['./', './index.html', './registre.json', './donnees.json', './contours.json', '../config.json',
+const CACHE = 'civipedia-mael-carhaix-v2';
+const BASE = ['./', './index.html', './charte.css', './village.svg', './registre.json', './donnees.json', './contours.json', '../config.json',
   './associations/', './associations/index.html', './associations/donnees.json',
   './manifest.webmanifest', './icones/icone-192.png', './icones/icone-512.png'];
 
