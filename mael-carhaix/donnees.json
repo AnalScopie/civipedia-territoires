@@ -1,0 +1,2328 @@
+{
+ "territoire": {
+  "id": "mael-carhaix",
+  "nom": "Maël-Carhaix",
+  "centre": [
+   48.2902,
+   -3.4168
+  ],
+  "rayon_km": 20,
+  "population": {
+   "v": "1 497 habitants",
+   "date": "2023 (recensement INSEE)",
+   "id": "OBS-001"
+  }
+ },
+ "instantane": "2026-12-26 (données publiques INSEE, IGN, Sirene, première version)",
+ "genere_le": "2026-12-26",
+ "communes": [
+  {
+   "nom": "Bulat-Pestivien",
+   "lat": 48.4317,
+   "lon": -3.3347,
+   "km": 16.9,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Calanhel",
+   "lat": 48.4377,
+   "lon": -3.4679,
+   "km": 16.8,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Callac",
+   "lat": 48.4192,
+   "lon": -3.4138,
+   "km": 14.3,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Carhaix-Plouguer",
+   "lat": 48.2708,
+   "lon": -3.5654,
+   "km": 11.2,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Carnoët",
+   "lat": 48.3569,
+   "lon": -3.5424,
+   "km": 11.9,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Cléden-Poher",
+   "lat": 48.2431,
+   "lon": -3.6639,
+   "km": 19.0,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Duault",
+   "lat": 48.3638,
+   "lon": -3.4361,
+   "km": 8.3,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Glomel",
+   "lat": 48.2055,
+   "lon": -3.3808,
+   "km": 9.8,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Gouarec",
+   "lat": 48.236,
+   "lon": -3.1937,
+   "km": 17.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Kergloff",
+   "lat": 48.2818,
+   "lon": -3.648,
+   "km": 17.1,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Kergrist-Moëlou",
+   "lat": 48.2945,
+   "lon": -3.3194,
+   "km": 7.2,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Kerien",
+   "lat": 48.4097,
+   "lon": -3.2274,
+   "km": 19.3,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "La Chapelle-Neuve",
+   "lat": 48.466,
+   "lon": -3.4389,
+   "km": 19.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Langonnet",
+   "lat": 48.1291,
+   "lon": -3.4823,
+   "km": 18.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Lanrivain",
+   "lat": 48.351,
+   "lon": -3.2086,
+   "km": 16.8,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Le Moustoir",
+   "lat": 48.2729,
+   "lon": -3.4855,
+   "km": 5.4,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Locarn",
+   "lat": 48.3317,
+   "lon": -3.4177,
+   "km": 4.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Maël-Carhaix",
+   "lat": 48.2902,
+   "lon": -3.4168,
+   "km": 0.0,
+   "zone": "À Maël-Carhaix"
+  },
+  {
+   "nom": "Maël-Pestivien",
+   "lat": 48.4101,
+   "lon": -3.2949,
+   "km": 16.1,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Mellionnec",
+   "lat": 48.168,
+   "lon": -3.296,
+   "km": 16.3,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Motreff",
+   "lat": 48.2215,
+   "lon": -3.5602,
+   "km": 13.1,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Paule",
+   "lat": 48.2242,
+   "lon": -3.461,
+   "km": 8.0,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Peumerit-Quintin",
+   "lat": 48.368,
+   "lon": -3.2923,
+   "km": 12.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plouguernével",
+   "lat": 48.2296,
+   "lon": -3.2395,
+   "km": 14.8,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plounévez-Quintin",
+   "lat": 48.2898,
+   "lon": -3.2384,
+   "km": 13.2,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plounévézel",
+   "lat": 48.3143,
+   "lon": -3.5653,
+   "km": 11.3,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plourac'h",
+   "lat": 48.416,
+   "lon": -3.5531,
+   "km": 17.2,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plouray",
+   "lat": 48.1333,
+   "lon": -3.3753,
+   "km": 17.7,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plusquellec",
+   "lat": 48.3968,
+   "lon": -3.4821,
+   "km": 12.8,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plélauff",
+   "lat": 48.1954,
+   "lon": -3.1933,
+   "km": 19.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Plévin",
+   "lat": 48.22,
+   "lon": -3.5191,
+   "km": 10.9,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Poullaouen",
+   "lat": 48.3413,
+   "lon": -3.6451,
+   "km": 17.8,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Rostrenen",
+   "lat": 48.2223,
+   "lon": -3.3105,
+   "km": 10.9,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Saint-Hernin",
+   "lat": 48.2097,
+   "lon": -3.6134,
+   "km": 17.1,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Saint-Nicodème",
+   "lat": 48.3602,
+   "lon": -3.342,
+   "km": 9.5,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Saint-Nicolas-du-Pélem",
+   "lat": 48.3265,
+   "lon": -3.166,
+   "km": 19.0,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Saint-Servais",
+   "lat": 48.3819,
+   "lon": -3.3753,
+   "km": 10.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Sainte-Tréphine",
+   "lat": 48.2632,
+   "lon": -3.1687,
+   "km": 18.6,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Treffrin",
+   "lat": 48.3001,
+   "lon": -3.5308,
+   "km": 8.5,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Trébrivan",
+   "lat": 48.3116,
+   "lon": -3.4806,
+   "km": 5.3,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Trémargat",
+   "lat": 48.3265,
+   "lon": -3.268,
+   "km": 11.7,
+   "zone": "Alentours (≈ 20 km)"
+  },
+  {
+   "nom": "Tréogan",
+   "lat": 48.1879,
+   "lon": -3.5316,
+   "km": 14.2,
+   "zone": "Alentours (≈ 20 km)"
+  }
+ ],
+ "items": [
+  {
+   "id": "MC-ORG-001",
+   "k": "organisation",
+   "nom": "Mairie de Maël-Carhaix",
+   "type": "Collectivité",
+   "desc": "Mairie de la commune, membre de la communauté de communes du Kreiz-Breizh (CCKB).",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Gouvernance, finances publiques et action collective"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.283147,
+    -3.423482
+   ],
+   "adresse": "5 place du Centre, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-002",
+   "k": "organisation",
+   "nom": "CCAS de Maël-Carhaix",
+   "type": "Service public · Action sociale",
+   "desc": "Centre communal d'action sociale ; il gère l'EHPAD Ty Maël.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Justice sociale"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Portail national – fiche de l'EHPAD Ty Maël",
+    "url": "https://www.pour-les-personnes-agees.gouv.fr/annuaire-ehpad-et-maisons-de-retraite/EHPAD/COTES-D'ARMOR-22/mael-carhaix-22340/ehpad-ty-mael/220003875"
+   },
+   "pt": [
+    48.283147,
+    -3.423482
+   ],
+   "adresse": "5 place du Centre, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-LIEU-001",
+   "k": "ressource",
+   "nom": "EHPAD Ty Maël",
+   "type": "Hébergement pour personnes âgées",
+   "desc": "Établissement public, hébergement permanent, entre 50 et 100 places.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Santé"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Portail national – fiche de l'EHPAD Ty Maël",
+    "url": "https://www.pour-les-personnes-agees.gouv.fr/annuaire-ehpad-et-maisons-de-retraite/EHPAD/COTES-D'ARMOR-22/mael-carhaix-22340/ehpad-ty-mael/220003875"
+   },
+   "pt": [
+    48.283627,
+    -3.425527
+   ],
+   "adresse": "8 rue de Paule, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-LIEU-002",
+   "k": "ressource",
+   "nom": "École primaire publique",
+   "type": "École primaire publique",
+   "desc": "École publique de la commune.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Éducation"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.284905,
+    -3.425694
+   ],
+   "adresse": "1 Ru Gwazh Lin, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-LIEU-003",
+   "k": "ressource",
+   "nom": "École primaire Sacré-Cœur",
+   "type": "École primaire privée",
+   "desc": "École privée de la commune.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Éducation"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.283017,
+    -3.426038
+   ],
+   "adresse": "12 rue de Paule, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-LIEU-004",
+   "k": "ressource",
+   "nom": "Société de soins SISA Maël-Carhaix",
+   "type": "Santé (exercice regroupé)",
+   "desc": "Société interprofessionnelle de soins ambulatoires : plusieurs professionnels de santé libéraux à la même adresse.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Santé"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/940612328"
+   },
+   "pt": [
+    48.284866,
+    -3.421918
+   ],
+   "adresse": "24 rue de la Gare, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-LIEU-005",
+   "k": "ressource",
+   "nom": "Pharmacie Maen-Glas",
+   "type": "Pharmacie",
+   "desc": "Pharmacie du bourg.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Santé"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/840852024"
+   },
+   "pt": [
+    48.283484,
+    -3.424186
+   ],
+   "adresse": "9 place du Centre, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-LIEU-006",
+   "k": "ressource",
+   "nom": "Bureau de poste",
+   "type": "Service postal",
+   "desc": "Bureau de poste du bourg.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.283972,
+    -3.424059
+   ]
+  },
+  {
+   "id": "MC-LIEU-007",
+   "k": "ressource",
+   "nom": "Centre d'incendie et de secours",
+   "type": "Caserne de pompiers",
+   "desc": "Centre de secours de la commune.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Résilience"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.283796,
+    -3.421189
+   ]
+  },
+  {
+   "id": "MC-LIEU-008",
+   "k": "ressource",
+   "nom": "Bibliothèque de Maël-Carhaix",
+   "type": "Bibliothèque",
+   "desc": "Bibliothèque municipale, place du Centre.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Culture, patrimoine et création"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.2832,
+    -3.423397
+   ]
+  },
+  {
+   "id": "MC-LIEU-009",
+   "k": "ressource",
+   "nom": "Salle polyvalente",
+   "type": "Salle polyvalente",
+   "desc": "Salle polyvalente du bourg.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.283145,
+    -3.421358
+   ]
+  },
+  {
+   "id": "MC-LIEU-010",
+   "k": "ressource",
+   "nom": "Stade",
+   "type": "Équipement sportif",
+   "desc": "Stade avec terrain de football.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.28305,
+    -3.429324
+   ]
+  },
+  {
+   "id": "MC-LIEU-011",
+   "k": "ressource",
+   "nom": "City-stade",
+   "type": "Équipement sportif",
+   "desc": "Petit terrain multisports en accès libre.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.283659,
+    -3.429619
+   ]
+  },
+  {
+   "id": "MC-LIEU-012",
+   "k": "ressource",
+   "nom": "Église Saint-Pierre",
+   "type": "Édifice religieux",
+   "desc": "Église du bourg.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Culture, patrimoine et création"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.28386,
+    -3.4236
+   ]
+  },
+  {
+   "id": "MC-LIEU-013",
+   "k": "ressource",
+   "nom": "Jardin d'eau de Kervézennec",
+   "type": "Parc",
+   "desc": "Parc public près de l'étang des Sources.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Environnement"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.279528,
+    -3.428875
+   ]
+  },
+  {
+   "id": "MC-LIEU-014",
+   "k": "ressource",
+   "nom": "Étang des Sources",
+   "type": "Plan d’eau",
+   "desc": "Retenue d’eau de la commune.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Environnement"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.278165,
+    -3.42984
+   ]
+  },
+  {
+   "id": "MC-LIEU-015",
+   "k": "ressource",
+   "nom": "Aire naturelle de l’étang des Sources",
+   "type": "Camping (aire naturelle)",
+   "desc": "Aire naturelle de camping au bord de l’étang.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Économie locale et tissu productif"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.277419,
+    -3.428529
+   ]
+  },
+  {
+   "id": "MC-LIEU-016",
+   "k": "ressource",
+   "nom": "Station d'épuration",
+   "type": "Assainissement",
+   "desc": "Station d'épuration de la commune.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Accès à l'eau"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.285454,
+    -3.437065
+   ]
+  },
+  {
+   "id": "MC-LIEU-017",
+   "k": "ressource",
+   "nom": "Zone d'activités de Pont Rod",
+   "type": "Zone d’activités",
+   "desc": "Zone d’activités économiques de la commune.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Économie locale et tissu productif"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "IGN – BD TOPO (équipements)",
+    "url": "https://geoservices.ign.fr/bdtopo"
+   },
+   "pt": [
+    48.281448,
+    -3.431871
+   ]
+  },
+  {
+   "id": "MC-ORG-003",
+   "k": "organisation",
+   "nom": "Amicale des sapeurs-pompiers",
+   "type": "Association · Divers",
+   "desc": "Association inscrite aux registres publics, depuis 2011. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/532933538"
+   },
+   "pt": [
+    48.28404,
+    -3.42189
+   ],
+   "adresse": "Place des Écoles, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-004",
+   "k": "organisation",
+   "nom": "Amicale laïque, section gymnastique",
+   "type": "Association · Sports",
+   "desc": "Association inscrite aux registres publics, depuis 2006. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/493001119"
+   },
+   "pt": [
+    48.28479,
+    -3.42469
+   ],
+   "adresse": "1 Ru Gwazh Lin, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-005",
+   "k": "organisation",
+   "nom": "Animation touristique de Maël-Carhaix",
+   "type": "Association · Divers",
+   "desc": "Association inscrite aux registres publics, depuis 1992. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/388398133"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-006",
+   "k": "organisation",
+   "nom": "AAPPMA de Maël-Carhaix (pêche et milieu aquatique)",
+   "type": "Association · Nature et montagne",
+   "desc": "Association inscrite aux registres publics, depuis 1950. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/817634777"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-007",
+   "k": "organisation",
+   "nom": "Alors on danse",
+   "type": "Association · Musique et danse",
+   "desc": "Association inscrite aux registres publics, depuis 2016. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Culture, patrimoine et création"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/827998170"
+   }
+  },
+  {
+   "id": "MC-ORG-008",
+   "k": "organisation",
+   "nom": "Cyclo Maël-Carhaix",
+   "type": "Association · Sports",
+   "desc": "Association inscrite aux registres publics, depuis 2013. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/798538534"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-009",
+   "k": "organisation",
+   "nom": "Parents d'élèves de l'école du Sacré-Cœur",
+   "type": "Association · Écoles et parents d'élèves",
+   "desc": "Association inscrite aux registres publics, depuis 1951. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Éducation"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/101400471"
+   },
+   "pt": [
+    48.28286,
+    -3.42618
+   ],
+   "adresse": "12 rue de Paule, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-010",
+   "k": "organisation",
+   "nom": "Parents d'élèves de l'école publique",
+   "type": "Association · Écoles et parents d'élèves",
+   "desc": "Association inscrite aux registres publics, depuis 2013. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Éducation"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/818648354"
+   },
+   "pt": [
+    48.28493,
+    -3.42638
+   ],
+   "adresse": "1 Ru Gwazh Lin, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-011",
+   "k": "organisation",
+   "nom": "Professionnels de santé libéraux de Maël-Carhaix",
+   "type": "Association · Professions et économie",
+   "desc": "Association inscrite aux registres publics, depuis 2023. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/923196448"
+   },
+   "pt": [
+    48.28487,
+    -3.42192
+   ],
+   "adresse": "24 rue de la Gare, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-012",
+   "k": "organisation",
+   "nom": "Propriétaires et chasseurs de Maël-Carhaix",
+   "type": "Association · Nature et montagne",
+   "desc": "Association inscrite aux registres publics, depuis 1994. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/809504004"
+   },
+   "pt": [
+    48.283147,
+    -3.423482
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-013",
+   "k": "organisation",
+   "nom": "Association France Palestine Solidarité – Palestin Dieub22",
+   "type": "Association · Solidarité et aide alimentaire",
+   "desc": "Association inscrite aux registres publics, depuis 2025. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/999828411"
+   }
+  },
+  {
+   "id": "MC-ORG-014",
+   "k": "organisation",
+   "nom": "Gym seniors",
+   "type": "Association · Sports",
+   "desc": "Association inscrite aux registres publics, depuis 2010. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/528007461"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-015",
+   "k": "organisation",
+   "nom": "Baleerien Maël",
+   "type": "Association · Nature et montagne",
+   "desc": "Association inscrite aux registres publics, depuis 2012. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/799716659"
+   },
+   "pt": [
+    48.28411,
+    -3.42055
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-016",
+   "k": "organisation",
+   "nom": "Centre de loisirs Bibolo",
+   "type": "Association · Loisirs et jeux",
+   "desc": "Association inscrite aux registres publics, depuis 1996. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/404390528"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-017",
+   "k": "organisation",
+   "nom": "Comité des fêtes de Maël-Carhaix",
+   "type": "Association · Quartiers et centres sociaux",
+   "desc": "Association inscrite aux registres publics, depuis 2015. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/820301539"
+   },
+   "pt": [
+    48.283147,
+    -3.423482
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-018",
+   "k": "organisation",
+   "nom": "Comité Miss 15/17 Côtes-d'Armor",
+   "type": "Association · Divers",
+   "desc": "Association inscrite aux registres publics, depuis 2026. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/104419940"
+   }
+  },
+  {
+   "id": "MC-ORG-019",
+   "k": "organisation",
+   "nom": "Création Action Prévention",
+   "type": "Association · Divers",
+   "desc": "Association inscrite aux registres publics, depuis 1999. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/423062124"
+   },
+   "pt": [
+    48.283147,
+    -3.423482
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-020",
+   "k": "organisation",
+   "nom": "Danserien Kreiz-Breizh",
+   "type": "Association · Musique et danse",
+   "desc": "Association inscrite aux registres publics, depuis 2012. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Culture, patrimoine et création"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/818037210"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-021",
+   "k": "organisation",
+   "nom": "FNACA, comité de Maël-Carhaix (anciens combattants)",
+   "type": "Association · Mémoire et anciens combattants",
+   "desc": "Association inscrite aux registres publics, depuis 1997. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/802532630"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-022",
+   "k": "organisation",
+   "nom": "Jeunes Agriculteurs du Kreiz-Breizh",
+   "type": "Association · Professions et économie",
+   "desc": "Association inscrite aux registres publics, depuis 2024. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/927825539"
+   }
+  },
+  {
+   "id": "MC-ORG-023",
+   "k": "organisation",
+   "nom": "La Jeunesse sportive du Kreiz-Breizh",
+   "type": "Association · Sports",
+   "desc": "Association inscrite aux registres publics, depuis 2003. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/538852963"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-024",
+   "k": "organisation",
+   "nom": "Le Chaudron des arts",
+   "type": "Association · Culture (autres)",
+   "desc": "Association inscrite aux registres publics, depuis 2020. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Culture, patrimoine et création"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/912041894"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-025",
+   "k": "organisation",
+   "nom": "Le Renouveau maël-carhaisien",
+   "type": "Association · Divers",
+   "desc": "Association inscrite aux registres publics, depuis 1985. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/337968465"
+   }
+  },
+  {
+   "id": "MC-ORG-026",
+   "k": "organisation",
+   "nom": "Mon Chat Production",
+   "type": "Association · Théâtre et spectacle",
+   "desc": "Association inscrite aux registres publics, depuis 2026. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Culture, patrimoine et création"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/131417248"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-027",
+   "k": "organisation",
+   "nom": "Office des sports et des loisirs du territoire de Maël-Carhaix",
+   "type": "Association · Sports",
+   "desc": "Association inscrite aux registres publics, depuis 2013. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/798356713"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-028",
+   "k": "organisation",
+   "nom": "OGEC du Sacré-Cœur",
+   "type": "Association · Écoles et parents d'élèves",
+   "desc": "Association inscrite aux registres publics. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Éducation"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/301029765"
+   },
+   "pt": [
+    48.28286,
+    -3.42618
+   ],
+   "adresse": "12 rue de Paule, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-029",
+   "k": "organisation",
+   "nom": "Services à domicile du Corong",
+   "type": "Service · Aide à domicile",
+   "desc": "Structure associative inscrite aux registres publics, depuis 2017. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Santé"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/829028166"
+   },
+   "pt": [
+    48.28477,
+    -3.42482
+   ],
+   "adresse": "4 rue de la Poste, 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-030",
+   "k": "organisation",
+   "nom": "Union des commerçants et artisans",
+   "type": "Association · Professions et économie",
+   "desc": "Association inscrite aux registres publics, depuis 1993. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/402120083"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-031",
+   "k": "organisation",
+   "nom": "Union sportive maël-carhaisienne",
+   "type": "Association · Sports",
+   "desc": "Association inscrite aux registres publics, depuis 1997. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/424578300"
+   },
+   "pt": [
+    48.2832,
+    -3.42331
+   ],
+   "adresse": "5 place du Centre (mairie), 22340 Maël-Carhaix"
+  },
+  {
+   "id": "MC-ORG-032",
+   "k": "organisation",
+   "nom": "Centre médico-social (Objectif Handicap Solidarité)",
+   "type": "Association · Handicap",
+   "desc": "Association inscrite aux registres publics. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Santé"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/777459009"
+   }
+  },
+  {
+   "id": "MC-ORG-033",
+   "k": "organisation",
+   "nom": "La Ferme bretonne des semences",
+   "type": "Association · Environnement et nature",
+   "desc": "Association inscrite aux registres publics, depuis 2026. Thème déduit du nom ou du code d’activité.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Annuaire des entreprises (Sirene, RNA)",
+    "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/130212590"
+   }
+  },
+  {
+   "id": "MC-EVT-001",
+   "k": "evenement",
+   "nom": "Jardin illuminé",
+   "type": "Animation de fin d’année",
+   "desc": "Annoncé dans l’agenda du Kreiz-Breizh. Lieu et horaires à vérifier auprès de l’office de tourisme.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Office de tourisme du Kreiz-Breizh – agenda",
+    "url": "https://www.tourismekreizbreizh.bzh/fr/agenda/agenda-kreiz-breizh/"
+   },
+   "debut": "2026-12-11",
+   "fin": "2027-01-04"
+  },
+  {
+   "id": "MC-EVT-002",
+   "k": "evenement",
+   "nom": "Village en fête",
+   "type": "Fête de village",
+   "desc": "Jeux pour petits et grands à partir de 16 h, repas puis musique en soirée.",
+   "commune": "Maël-Carhaix",
+   "zone": "À Maël-Carhaix",
+   "cats": [
+    "Vivre ensemble"
+   ],
+   "com": "Maël-Carhaix",
+   "src": {
+    "nom": "Unidivers – Village en fête",
+    "url": "https://unidivers.fr/event/village-en-fete-mael-carhaix-cotes-darmor-2026-08-15/"
+   },
+   "pt": [
+    48.278165,
+    -3.42984
+   ],
+   "debut": "2026-08-15",
+   "fin": "2026-08-15",
+   "heure": "16h00",
+   "lieu": "MC-LIEU-014",
+   "organisateur": "MC-ORG-017",
+   "passe": true
+  }
+ ],
+ "liens": [
+  {
+   "a": "MC-ORG-002",
+   "b": "MC-ORG-001",
+   "t": "Service de"
+  },
+  {
+   "a": "MC-LIEU-001",
+   "b": "MC-ORG-002",
+   "t": "Géré par"
+  },
+  {
+   "a": "MC-ORG-009",
+   "b": "MC-LIEU-003",
+   "t": "Parents d'élèves de"
+  },
+  {
+   "a": "MC-ORG-010",
+   "b": "MC-LIEU-002",
+   "t": "Parents d'élèves de"
+  },
+  {
+   "a": "MC-ORG-028",
+   "b": "MC-LIEU-003",
+   "t": "Organisme de gestion de"
+  }
+ ],
+ "reperes": [
+  {
+   "domaine": "Démographie et dynamiques territoriales",
+   "valeurs": [
+    {
+     "id": "OBS-001",
+     "v": "1 497",
+     "l": "habitants (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    },
+    {
+     "id": "OBS-006",
+     "v": "733",
+     "l": "ménages (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    },
+    {
+     "id": "OBS-005",
+     "v": "40,9 hab./km²",
+     "l": "densité (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    }
+   ]
+  },
+  {
+   "domaine": "Logement",
+   "valeurs": [
+    {
+     "id": "OBS-009",
+     "v": "1 035",
+     "l": "logements (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    },
+    {
+     "id": "OBS-011",
+     "v": "16,8 %",
+     "l": "logements vacants (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    }
+   ]
+  },
+  {
+   "domaine": "Emploi",
+   "valeurs": [
+    {
+     "id": "OBS-015",
+     "v": "335",
+     "l": "emplois sur place (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    },
+    {
+     "id": "OBS-017",
+     "v": "9,5 %",
+     "l": "chômage des 15-64 ans (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    }
+   ]
+  },
+  {
+   "domaine": "Pouvoir d'achat",
+   "valeurs": [
+    {
+     "id": "OBS-014",
+     "v": "22 920 €",
+     "l": "niveau de vie médian par an (2023)",
+     "echelle": "Commune de Maël-Carhaix",
+     "date": "2023 (INSEE)",
+     "src": {
+      "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+      "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137"
+     }
+    }
+   ]
+  }
+ ],
+ "themes": [
+  "Démographie et dynamiques territoriales",
+  "Logement"
+ ],
+ "indicateurs": [
+  {
+   "id": "IND-D01",
+   "domaine": "Démographie et dynamiques territoriales",
+   "nom": "Population et évolution",
+   "question": "La commune gagne-t-elle des habitants ?",
+   "source": "INSEE",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – 2023",
+   "obs": [
+    "OBS-001",
+    "OBS-002",
+    "OBS-003",
+    "OBS-004",
+    "OBS-005",
+    "OBS-006",
+    "OBS-007",
+    "OBS-008"
+   ],
+   "obs_attente": 0
+  },
+  {
+   "id": "IND-L01",
+   "domaine": "Logement",
+   "nom": "Parc de logements",
+   "question": "Combien de logements sont vides ou secondaires ?",
+   "source": "INSEE",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – 2023",
+   "obs": [
+    "OBS-009",
+    "OBS-010",
+    "OBS-011",
+    "OBS-012",
+    "OBS-013"
+   ],
+   "obs_attente": 0
+  },
+  {
+   "id": "IND-P01",
+   "domaine": "Pouvoir d'achat",
+   "nom": "Niveau de vie",
+   "question": "De quoi vivent les ménages ?",
+   "source": "INSEE",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – 2023",
+   "obs": [
+    "OBS-014"
+   ],
+   "obs_attente": 0
+  },
+  {
+   "id": "IND-T01",
+   "domaine": "Emploi",
+   "nom": "Emploi et chômage",
+   "question": "Y a-t-il du travail sur place ?",
+   "source": "INSEE",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – 2023",
+   "obs": [
+    "OBS-015",
+    "OBS-016",
+    "OBS-017"
+   ],
+   "obs_attente": 0
+  },
+  {
+   "id": "IND-E01",
+   "domaine": "Économie locale et tissu productif",
+   "nom": "Établissements employeurs",
+   "question": "Quels secteurs portent l’emploi ?",
+   "source": "INSEE",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – fin 2024",
+   "obs": [
+    "OBS-018",
+    "OBS-019",
+    "OBS-020"
+   ],
+   "obs_attente": 0
+  }
+ ],
+ "observations": [
+  {
+   "id": "OBS-001",
+   "ind": "IND-D01",
+   "indicateur": "Population",
+   "valeur": "1 497 habitants",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-002",
+   "ind": "IND-D01",
+   "indicateur": "Variation annuelle moyenne",
+   "valeur": "–0,0 % par an",
+   "date": "2017-2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-003",
+   "ind": "IND-D01",
+   "indicateur": "Effet du solde naturel",
+   "valeur": "–1,1 % par an",
+   "date": "2017-2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-004",
+   "ind": "IND-D01",
+   "indicateur": "Effet des arrivées et départs",
+   "valeur": "+1,1 % par an",
+   "date": "2017-2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-005",
+   "ind": "IND-D01",
+   "indicateur": "Densité",
+   "valeur": "40,9 hab./km²",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-006",
+   "ind": "IND-D01",
+   "indicateur": "Ménages",
+   "valeur": "733",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-007",
+   "ind": "IND-D01",
+   "indicateur": "Naissances",
+   "valeur": "9",
+   "date": "2025 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-008",
+   "ind": "IND-D01",
+   "indicateur": "Décès",
+   "valeur": "25",
+   "date": "2025 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Démographie et dynamiques territoriales"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-009",
+   "ind": "IND-L01",
+   "indicateur": "Logements",
+   "valeur": "1 035",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Logement"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-010",
+   "ind": "IND-L01",
+   "indicateur": "Résidences principales",
+   "valeur": "71,5 %",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Logement"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-011",
+   "ind": "IND-L01",
+   "indicateur": "Logements vacants",
+   "valeur": "16,8 %",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Logement"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-012",
+   "ind": "IND-L01",
+   "indicateur": "Résidences secondaires",
+   "valeur": "11,7 %",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Logement"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-013",
+   "ind": "IND-L01",
+   "indicateur": "Ménages propriétaires",
+   "valeur": "80,6 %",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Logement"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-014",
+   "ind": "IND-P01",
+   "indicateur": "Niveau de vie médian",
+   "valeur": "22 920 € par an",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Pouvoir d'achat"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-015",
+   "ind": "IND-T01",
+   "indicateur": "Emplois dans la commune",
+   "valeur": "335",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-016",
+   "ind": "IND-T01",
+   "indicateur": "Taux d’activité des 15-64 ans",
+   "valeur": "76,3 %",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-017",
+   "ind": "IND-T01",
+   "indicateur": "Chômage des 15-64 ans (recensement)",
+   "valeur": "9,5 %",
+   "date": "2023 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-018",
+   "ind": "IND-E01",
+   "indicateur": "Établissements employeurs",
+   "valeur": "37",
+   "date": "fin 2024 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Économie locale et tissu productif"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-019",
+   "ind": "IND-E01",
+   "indicateur": "Commerce, transports et services",
+   "valeur": "45,9 %",
+   "date": "fin 2024 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Économie locale et tissu productif"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-020",
+   "ind": "IND-E01",
+   "indicateur": "Agriculture",
+   "valeur": "16,2 %",
+   "date": "fin 2024 (INSEE)",
+   "echelle": "Commune de Maël-Carhaix",
+   "cats": [
+    "Économie locale et tissu productif"
+   ],
+   "statut": "VÉRIFIÉ",
+   "sources": [
+    {
+     "nom": "INSEE – Comparateur de territoire, Maël-Carhaix",
+     "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-22137",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  }
+ ],
+ "en_attente": [
+  {
+   "indicateur": "Part des élèves en classe bilingue breton",
+   "cats": [
+    "Éducation"
+   ],
+   "statut": "à vérifier",
+   "raison": "Chiffre repris par une encyclopédie en ligne, source d’origine non consultée"
+  }
+ ],
+ "ouverts": [
+  {
+   "sujet": "Transports en commun",
+   "motif": "Aucune ligne BreizhGo desservant la commune n’a été confirmée.",
+   "suite": "Vérifier les horaires auprès de BreizhGo et de la CCKB",
+   "cats": [
+    "Mobilités"
+   ]
+  },
+  {
+   "sujet": "Ardoisières de Maël-Carhaix",
+   "motif": "Une visite figurait aux Journées du patrimoine 2026 ; le lieu exact n’est pas confirmé.",
+   "suite": "Demander l’emplacement à l’office de tourisme",
+   "cats": [
+    "Culture, patrimoine et création"
+   ]
+  },
+  {
+   "sujet": "Associations sans numéro SIRET",
+   "motif": "Le registre utilisé ne contient que les associations qui ont un numéro SIRET.",
+   "suite": "Compléter avec la liste de la mairie",
+   "cats": [
+    "Vivre ensemble"
+   ]
+  }
+ ],
+ "attendues": [],
+ "couverture": [
+  {
+   "cat": "Accès à l'eau",
+   "elements": 1,
+   "en_verification": 0,
+   "precis": 1,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 1,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Culture, patrimoine et création",
+   "elements": 6,
+   "en_verification": 0,
+   "precis": 5,
+   "commune": 1,
+   "sans_position": 0,
+   "avec_source": 6,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Démographie et dynamiques territoriales",
+   "elements": 0,
+   "en_verification": 0,
+   "precis": 0,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 0,
+   "chiffres": 8,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 1,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Emploi",
+   "elements": 0,
+   "en_verification": 0,
+   "precis": 0,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 0,
+   "chiffres": 3,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 1,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Environnement",
+   "elements": 2,
+   "en_verification": 0,
+   "precis": 2,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 2,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Gouvernance, finances publiques et action collective",
+   "elements": 1,
+   "en_verification": 0,
+   "precis": 1,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 1,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Justice sociale",
+   "elements": 1,
+   "en_verification": 0,
+   "precis": 1,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 1,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Logement",
+   "elements": 0,
+   "en_verification": 0,
+   "precis": 0,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 0,
+   "chiffres": 5,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 1,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Pouvoir d'achat",
+   "elements": 0,
+   "en_verification": 0,
+   "precis": 0,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 0,
+   "chiffres": 1,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 1,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Résilience",
+   "elements": 1,
+   "en_verification": 0,
+   "precis": 1,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 1,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Santé",
+   "elements": 5,
+   "en_verification": 0,
+   "precis": 4,
+   "commune": 1,
+   "sans_position": 0,
+   "avec_source": 5,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Vivre ensemble",
+   "elements": 28,
+   "en_verification": 0,
+   "precis": 22,
+   "commune": 6,
+   "sans_position": 0,
+   "avec_source": 28,
+   "chiffres": 0,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Économie locale et tissu productif",
+   "elements": 2,
+   "en_verification": 0,
+   "precis": 2,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 2,
+   "chiffres": 3,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 1,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  },
+  {
+   "cat": "Éducation",
+   "elements": 5,
+   "en_verification": 0,
+   "precis": 5,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 5,
+   "chiffres": 0,
+   "chiffres_attente": 1,
+   "indicateurs": {
+    "disponible": 0,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
+  }
+ ],
+ "traces": []
+}
