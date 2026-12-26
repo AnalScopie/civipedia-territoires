@@ -1843,9 +1843,58 @@
    "t": "Équipement de"
   }
  ],
- "reperes": [],
- "themes": [],
- "indicateurs": [],
+ "reperes": [
+  {
+   "domaine": "Emploi",
+   "valeurs": [
+    {
+     "id": "OBS-CHOMAGE",
+     "v": "6,9 %",
+     "l": "chômage des 15-64 ans (2023)",
+     "echelle": "Commune de Vertou",
+     "date": "2023 (recensement INSEE)",
+     "src": {
+      "nom": "INSEE – Population active, emploi et chômage en 2023, Vertou",
+      "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44215"
+     }
+    },
+    {
+     "id": "OBS-INACT-1",
+     "v": "20,5 %",
+     "l": "inactivité des 15-64 ans (2023)",
+     "echelle": "Commune de Vertou",
+     "date": "2023 (recensement INSEE)",
+     "src": {
+      "nom": "INSEE – Population active, emploi et chômage en 2023, Vertou",
+      "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44215"
+     }
+    }
+   ]
+  }
+ ],
+ "themes": [
+  "Emploi"
+ ],
+ "indicateurs": [
+  {
+   "id": "IND-INACT",
+   "domaine": "Emploi",
+   "nom": "Inactivité et chômage",
+   "question": "Combien d'habitants sont en dehors de l'emploi, et pourraient trouver leur place autrement ?",
+   "source": "INSEE, recensement",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – 2023",
+   "obs": [
+    "OBS-CHOMAGE",
+    "OBS-INACT-1",
+    "OBS-INACT-2",
+    "OBS-INACT-3"
+   ],
+   "obs_attente": 0
+  }
+ ],
  "observations": [
   {
    "id": "OBS-001",
@@ -1869,6 +1918,90 @@
      "nom": "INSEE – Dossier complet, commune de Vertou (44215)",
      "url": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-44215",
      "fiab": "Source officielle"
+    }
+   ]
+  },
+  {
+   "id": "OBS-CHOMAGE",
+   "ind": "IND-INACT",
+   "indicateur": "Chômage des 15-64 ans (recensement)",
+   "valeur": "6,9 %",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Vertou",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Part des chômeurs parmi les seuls actifs, c'est-à-dire ceux qui travaillent ou cherchent un emploi.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Vertou",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44215",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-INACT-1",
+   "ind": "IND-INACT",
+   "indicateur": "Inactivité des 15-64 ans",
+   "valeur": "20,5 %",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Vertou",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Personnes de 15 à 64 ans qui ne travaillent pas et ne sont pas au chômage : étudiants 9,2 %, retraités 6,8 %, autres situations 4,5 %. « Inactif » est un mot de statistique : une personne bénévole ou aidante peut y être comptée. À ne pas additionner avec le taux de chômage, qui se calcule sur les seuls actifs.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Vertou",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44215",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-INACT-2",
+   "ind": "IND-INACT",
+   "indicateur": "Inactifs ni étudiants ni retraités",
+   "valeur": "4,5 %, environ 720 personnes",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Vertou",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Part des 15-64 ans. L'INSEE ne détaille pas les situations : parent au foyer, aidant, personne malade ou en situation de handicap, personne qui ne cherche plus. Ce chiffre ne dit pas qui souhaite s'engager, ni qui le peut. Nombre arrondi, calculé par Civipédia.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Vertou",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44215",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-INACT-3",
+   "ind": "IND-INACT",
+   "indicateur": "Chômeurs parmi tous les 15-64 ans",
+   "valeur": "5,5 %",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Vertou",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Même base que l'inactivité, pour comparer les deux. Le taux de chômage habituel, calculé sur les seuls actifs, est de 6,9 %.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Vertou",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44215",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
     }
    ]
   }
@@ -1975,6 +2108,23 @@
    "avec_source": 0,
    "chiffres": 1,
    "chiffres_attente": 0
+  },
+  {
+   "cat": "Emploi",
+   "elements": 0,
+   "en_verification": 0,
+   "precis": 0,
+   "commune": 0,
+   "sans_position": 0,
+   "avec_source": 0,
+   "chiffres": 4,
+   "chiffres_attente": 0,
+   "indicateurs": {
+    "disponible": 1,
+    "partiel": 0,
+    "a_verifier": 0,
+    "manquant": 0
+   }
   }
  ],
  "traces": []

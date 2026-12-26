@@ -8610,6 +8610,17 @@
       "nom": "INSEE – Comparateur de territoire, Guérande",
       "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-44069"
      }
+    },
+    {
+     "id": "OBS-INACT-1",
+     "v": "21,9 %",
+     "l": "inactivité des 15-64 ans (2023)",
+     "echelle": "Commune de Guérande",
+     "date": "2023 (recensement INSEE)",
+     "src": {
+      "nom": "INSEE – Population active, emploi et chômage en 2023, Guérande",
+      "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44069"
+     }
     }
    ]
   },
@@ -8632,7 +8643,8 @@
  ],
  "themes": [
   "Démographie et dynamiques territoriales",
-  "Logement"
+  "Logement",
+  "Emploi"
  ],
  "indicateurs": [
   {
@@ -8726,6 +8738,24 @@
     "OBS-022",
     "OBS-023",
     "OBS-024"
+   ],
+   "obs_attente": 0
+  },
+  {
+   "id": "IND-INACT",
+   "domaine": "Emploi",
+   "nom": "Inactivité et chômage",
+   "question": "Combien d'habitants sont en dehors de l'emploi, et pourraient trouver leur place autrement ?",
+   "source": "INSEE, recensement",
+   "echelle": "Commune",
+   "frequence": "Annuelle",
+   "etat": "disponible",
+   "etat_txt": "DISPONIBLE – 2023",
+   "obs": [
+    "OBS-018",
+    "OBS-INACT-1",
+    "OBS-INACT-2",
+    "OBS-INACT-3"
    ],
    "obs_attente": 0
   }
@@ -9092,6 +9122,69 @@
    ]
   },
   {
+   "id": "OBS-INACT-1",
+   "ind": "IND-INACT",
+   "indicateur": "Inactivité des 15-64 ans",
+   "valeur": "21,9 %",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Guérande",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Personnes de 15 à 64 ans qui ne travaillent pas et ne sont pas au chômage : étudiants 7,8 %, retraités 8,4 %, autres situations 5,7 %. « Inactif » est un mot de statistique : une personne bénévole ou aidante peut y être comptée. À ne pas additionner avec le taux de chômage, qui se calcule sur les seuls actifs.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Guérande",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44069",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-INACT-2",
+   "ind": "IND-INACT",
+   "indicateur": "Inactifs ni étudiants ni retraités",
+   "valeur": "5,7 %, environ 560 personnes",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Guérande",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Part des 15-64 ans. L'INSEE ne détaille pas les situations : parent au foyer, aidant, personne malade ou en situation de handicap, personne qui ne cherche plus. Ce chiffre ne dit pas qui souhaite s'engager, ni qui le peut. Nombre arrondi, calculé par Civipédia.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Guérande",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44069",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
+   "id": "OBS-INACT-3",
+   "ind": "IND-INACT",
+   "indicateur": "Chômeurs parmi tous les 15-64 ans",
+   "valeur": "6,5 %",
+   "date": "2023 (recensement INSEE)",
+   "echelle": "Commune de Guérande",
+   "cats": [
+    "Emploi"
+   ],
+   "statut": "VÉRIFIÉ",
+   "limites": "Même base que l'inactivité, pour comparer les deux. Le taux de chômage habituel, calculé sur les seuls actifs, est de 8,3 %.",
+   "sources": [
+    {
+     "nom": "INSEE – Population active, emploi et chômage en 2023, Guérande",
+     "url": "https://www.insee.fr/fr/statistiques/8996657?geo=COM-44069",
+     "fiab": "Source officielle",
+     "consult": "26/12/2026"
+    }
+   ]
+  },
+  {
    "id": "OBS-019",
    "ind": "IND-E01",
    "indicateur": "Établissements employeurs",
@@ -9292,10 +9385,10 @@
    "commune": 0,
    "sans_position": 0,
    "avec_source": 5,
-   "chiffres": 3,
+   "chiffres": 6,
    "chiffres_attente": 0,
    "indicateurs": {
-    "disponible": 1,
+    "disponible": 2,
     "partiel": 0,
     "a_verifier": 0,
     "manquant": 0

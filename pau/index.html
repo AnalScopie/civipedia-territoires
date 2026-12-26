@@ -50,6 +50,10 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
 .types label{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
 .shape{width:14px;height:14px;background:var(--mute);flex:none}
 .shape.rond{border-radius:50%;width:10px;height:10px;border:1px solid #fff;box-shadow:0 0 0 1px #cbd5e1}.shape.losange{border-radius:50%;width:10px;height:10px;border:2px solid #0F1B2D}.shape.carre{border-radius:2px}
+.emploi{margin:0}
+.emploi>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.emploi small{display:block;color:var(--mute);font-size:13px}
+.emploi dd{flex:none;margin:0;font-weight:800;white-space:nowrap}
 .note{margin-top:16px;font-size:13px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 12px}
 .note b{color:var(--ink)}
 /* Carte */
@@ -97,6 +101,13 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
   <label><input type="checkbox" data-t="1" checked> <span class="shape losange"></span> Établissement (EHPAD, foyer, crèche…)</label>
   <label style="opacity:.55"><input type="checkbox" disabled> <span class="shape carre"></span> Institution, service public (à venir)</label>
  </div>
+ <h2>Emploi à Pau, 15-64 ans</h2>
+ <dl class="emploi">
+  <div><dt>Chômage<small>parmi ceux qui travaillent ou cherchent</small></dt><dd>16,2 %</dd></div>
+  <div><dt>Inactivité<small>étudiants 14,4 %, retraités 4,0 %, autres 11,1 %</small></dt><dd>29,4 %</dd></div>
+  <div><dt>Inactifs ni étudiants ni retraités<small>parents au foyer, aidants, malades, etc.</small></dt><dd>environ 5 700</dd></div>
+ </dl>
+ <div class="note">« Inactif » est un mot de statistique : une personne bénévole ou aidante peut y être comptée. Les deux taux n'ont pas la même base et ne s'additionnent pas. Au chômage : 11,4 % de tous les 15-64 ans. <a href="https://www.insee.fr/fr/statistiques/8996657?geo=COM-64445" target="_blank" rel="noopener">INSEE, recensement 2023</a>.</div>
  <div class="note"><b>Source :</b> API Recherche d'entreprises (data.gouv.fr, répertoires Sirene et RNA), import du 03/12/2026 : établissements d'associations ouverts à Pau, sièges situés ailleurs exclus. Les lieux dont le thème reste à vérifier ne sont pas publiés. Les lieux qui partagent la même adresse sont légèrement écartés pour rester visibles.<br><b>Classement par thème automatique</b> (code d'activité ou mots du nom) : quelques erreurs sont possibles, il est en cours de vérification.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map" role="application" aria-label="Carte de Pau"></div><div id="tilewarn" hidden style="position:absolute;z-index:1000;top:12px;left:60px;right:60px;background:#0F1B2D;color:#fff;border-left:4px solid #F2C230;border-radius:10px;padding:10px 14px;font-size:14px">Le fond de carte ne se charge pas. Vérifiez votre connexion internet, puis rechargez la page.</div></div>

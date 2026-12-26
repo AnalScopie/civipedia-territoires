@@ -346,6 +346,10 @@
     {
      "theme": "Démographie et dynamiques territoriales",
      "libelle": "Les habitants"
+    },
+    {
+     "theme": "Emploi",
+     "libelle": "L'emploi"
     }
    ]
   }
